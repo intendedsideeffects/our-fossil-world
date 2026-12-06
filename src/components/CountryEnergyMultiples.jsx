@@ -37,7 +37,7 @@ const prepareData = (values, mode) => {
 
   return sorted.map((d) => {
     if (mode === "share") {
-      const total = d3.sum(storyKeys, (key) => d[key]);
+      const total = d.total;
 
       return {
         ...d,

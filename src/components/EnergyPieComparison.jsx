@@ -69,8 +69,7 @@ export const EnergyPieComparison = ({
       {data.map((d, i) => {
         const { x, y, baseline, r } = positions[i];
 
-        const energyTotal = d3.sum(storyKeys, (key) => d[key]);
-        const fossilShare = d.fossil / energyTotal;
+        const fossilShare = d.fossil / d.total;
 
         const arc = d3.arc().innerRadius(0).outerRadius(r);
 

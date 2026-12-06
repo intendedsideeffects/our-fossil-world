@@ -24,7 +24,7 @@ const prepareRow = (d) => {
 
   const renewable = d3.sum(renewableKeys, (key) => d[key]);
 
-  const total = Number(d.primary_energy);
+  const total = fossil + nuclear + renewable;
 
   return {
     country: d.country ?? d.entity,
@@ -33,7 +33,6 @@ const prepareRow = (d) => {
     nuclear,
     renewable,
     total,
-    unallocated: Math.max(0, total - fossil - nuclear - renewable),
   };
 };
 
