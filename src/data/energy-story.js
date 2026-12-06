@@ -7,14 +7,12 @@ export const storyColors = {
   fossil: "#242625",
   nuclear: "#B5B7AF",
   renewable: "#397F79",
-  unallocated: "#DEDDD5",
 };
 
 export const storyLabels = {
   fossil: "Fossil fuels",
   nuclear: "Nuclear",
   renewable: "Renewables",
-  unallocated: "Unallocated",
 };
 
 const renewableKeys = ["hydro", "solar", "wind", "biofuel", "other_renewable"];

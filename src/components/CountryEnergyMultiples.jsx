@@ -1,25 +1,34 @@
 import { useRef, useState } from "react";
 import * as d3 from "d3";
 import { useDimensions } from "../hooks/use-dimensions";
+import { EnergyNavigation } from "./EnergyNavigation";
 import {
+  worldData,
   countryData,
   storyKeys,
   storyColors,
   formatAxis,
 } from "../data/energy-story";
 
-const selectedCountries = ["United States", "China", "Germany", "India"];
+const selectedCountries = [
+  "United States",
+  "China",
+  "Germany",
+  "India",
+  "Japan",
+  "Brazil",
+];
 
 const modes = [
-  { key: "annual", label: "Annual consumption" },
-  { key: "share", label: "Share of energy" },
-  { key: "cumulative", label: "Total since 1965" },
+  { value: "annual", label: "Annual consumption" },
+  { value: "share", label: "Share of energy" },
+  { value: "cumulative", label: "Total since 1965" },
 ];
 
 const prepareData = (values, mode) => {
   const sorted = [...values].sort((a, b) => a.year - b.year);
 
-  let cumulative = {
+  const cumulative = {
     fossil: 0,
     nuclear: 0,
     renewable: 0,
@@ -27,11 +36,13 @@ const prepareData = (values, mode) => {
 
   return sorted.map((d) => {
     if (mode === "share") {
+      const total = d3.sum(storyKeys, (key) => d[key]);
+
       return {
         ...d,
-        fossil: d.fossil / d.total,
-        nuclear: d.nuclear / d.total,
-        renewable: d.renewable / d.total,
+        fossil: d.fossil / total,
+        nuclear: d.nuclear / total,
+        renewable: d.renewable / total,
       };
     }
 
@@ -50,16 +61,50 @@ const prepareData = (values, mode) => {
   });
 };
 
-export const CountryEnergyArea = ({ width, height, data, mode, maxValue }) => {
-  if (width < 100 || height < 100 || !data.length) {
+const getMaxValue = (datasets, mode) => {
+  if (mode === "share") return 1;
+
+  const max = d3.max(datasets, (values) =>
+    d3.max(values, (d) => d3.sum(storyKeys, (key) => d[key])),
+  );
+
+  return d3
+    .scaleLinear()
+    .domain([0, max || 1])
+    .nice(3)
+    .domain()[1];
+};
+
+const formatTick = (value, mode) => {
+  if (mode === "share") {
+    return d3.format(".0%")(value);
+  }
+
+  if (value >= 1000000) {
+    return `${d3.format(".2~f")(value / 1000000)}m`;
+  }
+
+  return formatAxis(value);
+};
+
+export const EnergyArea = ({
+  width,
+  height,
+  data,
+  mode,
+  maxValue,
+  large = false,
+  name,
+}) => {
+  if (width < 100 || height < 80 || !data.length) {
     return null;
   }
 
   const margin = {
-    top: 12,
+    top: 10,
     right: 8,
     bottom: 28,
-    left: 42,
+    left: large ? 48 : 44,
   };
 
   const boundsWidth = width - margin.left - margin.right;
@@ -80,26 +125,16 @@ export const CountryEnergyArea = ({ width, height, data, mode, maxValue }) => {
     .y0((d) => yScale(d[0]))
     .y1((d) => yScale(d[1]));
 
-  const yTicks = mode === "share" ? [0, 0.5, 1] : yScale.ticks(3);
+  const yTicks = mode === "share" ? [0, 0.5, 1] : yScale.ticks(large ? 4 : 2);
 
-  const formatTick = (value) => {
-    if (mode === "share") {
-      return d3.format(".0%")(value);
-    }
-
-    if (value >= 1000000) {
-      return `${d3.format(".2~f")(value / 1000000)}m`;
-    }
-
-    return formatAxis(value);
-  };
+  const xTicks = large && width > 380 ? [1965, 1980, 2000, 2024] : [1965, 2024];
 
   return (
     <svg
       width={width}
       height={height}
       role="img"
-      aria-label={`Energy consumption, ${mode}`}
+      aria-label={`${name}: ${mode} energy consumption`}
     >
       <g transform={`translate(${margin.left}, ${margin.top})`}>
         {yTicks.map((tick) => (
@@ -109,17 +144,17 @@ export const CountryEnergyArea = ({ width, height, data, mode, maxValue }) => {
               x2={boundsWidth}
               y1={yScale(tick)}
               y2={yScale(tick)}
-              className="multiples-gridline"
+              className="energy-gridline"
             />
 
             <text
-              x={-8}
+              x={-7}
               y={yScale(tick)}
               textAnchor="end"
               dominantBaseline="middle"
-              className="multiples-axis"
+              className="energy-axis"
             >
-              {formatTick(tick)}
+              {formatTick(tick, mode)}
             </text>
           </g>
         ))}
@@ -128,36 +163,39 @@ export const CountryEnergyArea = ({ width, height, data, mode, maxValue }) => {
           <path key={layer.key} d={area(layer)} fill={storyColors[layer.key]} />
         ))}
 
-        <text x={0} y={boundsHeight + 18} className="multiples-axis">
-          1965
-        </text>
-
-        <text
-          x={boundsWidth}
-          y={boundsHeight + 18}
-          textAnchor="end"
-          className="multiples-axis"
-        >
-          2024
-        </text>
+        {xTicks.map((year, i) => (
+          <text
+            key={year}
+            x={xScale(year)}
+            y={boundsHeight + 18}
+            textAnchor={
+              i === 0 ? "start" : i === xTicks.length - 1 ? "end" : "middle"
+            }
+            className="energy-axis"
+          >
+            {year}
+          </text>
+        ))}
       </g>
     </svg>
   );
 };
 
-export const ResponsiveCountryEnergyArea = (props) => {
+export const ResponsiveEnergyArea = (props) => {
   const chartRef = useRef(null);
   const { width, height } = useDimensions(chartRef);
 
   return (
     <div ref={chartRef} style={{ width: "100%", height: "100%" }}>
-      <CountryEnergyArea width={width} height={height} {...props} />
+      <EnergyArea width={width} height={height} {...props} />
     </div>
   );
 };
 
 export const CountryEnergyMultiples = () => {
   const [mode, setMode] = useState("annual");
+
+  const world = prepareData(worldData, mode);
 
   const countries = selectedCountries
     .map((name) => {
@@ -172,67 +210,67 @@ export const CountryEnergyMultiples = () => {
     })
     .filter(Boolean);
 
-  const maxValue =
-    mode === "share"
-      ? 1
-      : d3
-          .scaleLinear()
-          .domain([
-            0,
-            d3.max(countries, (country) =>
-              d3.max(country.values, (d) => d3.sum(storyKeys, (key) => d[key])),
-            ) || 1,
-          ])
-          .nice(3)
-          .domain()[1];
+  const worldMax = getMaxValue([world], mode);
+
+  const countryMax = getMaxValue(
+    countries.map((d) => d.values),
+    mode,
+  );
 
   const captions = {
     annual: "Annual primary energy consumption (TWh)",
     share: "Share of primary energy consumption (%)",
-    cumulative: "Cumulative primary energy consumption since 1965 (TWh)",
+    cumulative: "Total primary energy consumed since 1965 (TWh)",
   };
 
   return (
-    <div className="country-multiples">
-      <div className="multiples-intro">
-        <p>
-          But energy demand has not grown everywhere at the same pace. Compare
-          how energy consumption has evolved across countries since 1965.
-        </p>
-      </div>
+    <div className="energy-comparison">
+      <EnergyNavigation
+        options={modes}
+        value={mode}
+        onChange={setMode}
+        label="Select energy consumption measure"
+      />
 
-      <div className="multiples-tabs">
-        {modes.map(({ key, label }) => (
-          <button
-            key={key}
-            type="button"
-            className={mode === key ? "active" : ""}
-            aria-pressed={mode === key}
-            onClick={() => setMode(key)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <figure className="energy-comparison-figure">
+        <div className="energy-comparison-layout">
+          <div className="energy-world">
+            <h3>World</h3>
 
-      <figure className="multiples-figure">
-        <div className="multiples-grid">
-          {countries.map(({ country, values }) => (
-            <div className="multiple" key={country}>
-              <h3>{country}</h3>
-
-              <div className="multiple-chart">
-                <ResponsiveCountryEnergyArea
-                  data={values}
-                  mode={mode}
-                  maxValue={maxValue}
-                />
-              </div>
+            <div className="energy-world-chart">
+              <ResponsiveEnergyArea
+                data={world}
+                mode={mode}
+                maxValue={worldMax}
+                large
+                name="World"
+              />
             </div>
-          ))}
+          </div>
+
+          <div className="energy-country-grid">
+            {countries.map(({ country, values }) => (
+              <div className="energy-country" key={country}>
+                <h3>{country}</h3>
+
+                <div className="energy-country-chart">
+                  <ResponsiveEnergyArea
+                    data={values}
+                    mode={mode}
+                    maxValue={countryMax}
+                    name={country}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <figcaption className="source">{captions[mode]}</figcaption>
+        <figcaption className="source">
+          {captions[mode]}
+          {mode !== "share" &&
+            ". Country charts share a common scale. The world chart uses a separate scale."}
+        </figcaption>
       </figure>
     </div>
   );

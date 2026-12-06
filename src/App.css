@@ -1,23 +1,55 @@
+/* ========================================
+   DESIGN TOKENS
+   ======================================== */
+
 :root {
   --paper: #f5f3ee;
   --ink: #242625;
-  --muted: #777972;
+  --muted: #696c65;
   --grid: #c9cbc4;
+
   --fossil: #242625;
   --nuclear: #b5b7af;
   --renewable: #397f79;
+
+  --font-body: "Space Grotesk", sans-serif;
+  --font-data: "Space Mono", monospace;
+
+  --text-width: 600px;
+  --pie-width: 900px;
+  --chapter-width: 1100px;
+  --wide-width: 1280px;
+
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-xxl: 72px;
+
+  --font-body-size: 16px;
+  --font-small: 13px;
+  --font-caption: 12px;
+  --font-axis: 11px;
 }
+
+/* ========================================
+   BASE
+   ======================================== */
 
 * {
   box-sizing: border-box;
 }
 
-.article {
-  width: 100%;
-  max-width: 1440px;
-  min-width: 0;
-  margin: 0 auto;
-  padding: 24px 6% 60px;
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+button {
+  font-family: inherit;
 }
 
 figure {
@@ -29,360 +61,90 @@ svg {
   display: block;
 }
 
-.eyebrow {
-  font-family: "Space Mono", monospace;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 28px;
+.article {
+  width: 100%;
+  max-width: 1440px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 24px 6% 60px;
 }
 
-.source {
-  font-size: 11px;
-  line-height: 1.5;
-  color: var(--muted);
-  margin-top: 20px;
-}
+/* ========================================
+   EDITORIAL LAYOUT
+   ======================================== */
 
 .chapter {
   width: 100%;
   min-width: 0;
-  padding-top: 100px;
-  padding-bottom: 80px;
+  max-width: var(--chapter-width);
+  margin-inline: auto;
+  padding: var(--space-xxl) 0 var(--space-xl);
 }
 
-.chapter .eyebrow {
-  margin-bottom: 20px;
+.area-chapter {
+  max-width: var(--wide-width);
 }
 
 .chapter h2 {
-  font-size: clamp(26px, 2.8vw, 42px);
-  font-weight: 500;
+  max-width: var(--text-width);
+  margin: 0 auto var(--space-sm);
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.045em;
-  margin: 0 0 16px;
-}
-
-.chapter-intro {
-  max-width: 720px;
-  font-size: 16px;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
-  margin: 0;
-}
-
-.chapter h3 {
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.2;
-  margin: 0 0 8px;
-}
-
-.chart-description {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.4;
-  margin: 0;
-}
-
-.conclusion {
-  max-width: 100%;
-  padding: 100px 0 120px;
-}
-
-.conclusion p {
-  font-size: clamp(36px, 5vw, 76px);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.055em;
-  margin: 32px 0 0;
-}
-
-.renewable-text {
-  color: var(--renewable);
-}
-
-footer {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-@media (max-width: 1100px) {
-  .article {
-    padding: 32px 5% 48px;
-  }
-}
-
-@media (max-width: 700px) {
-  .article {
-    padding: 24px 20px 40px;
-  }
-
-  .eyebrow {
-    font-size: 10px;
-    margin-bottom: 24px;
-  }
-
-  .chapter {
-    padding-top: 80px;
-    padding-bottom: 24px;
-  }
-
-  .chapter h2 {
-    font-size: clamp(26px, 2.8vw, 42px);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.045em;
-    margin: 0 0 16px;
-  }
-
-  .chapter h3 {
-    font-size: 17px;
-  }
-
-  .conclusion {
-    padding: 80px 0;
-  }
-}
-
-.story-text {
-  max-width: 760px;
-  font-size: clamp(16px, 1.4vw, 21px);
-  line-height: 1.65;
-  margin: 40px 0 0;
-}
-
-/* ========================================
-   ENERGY EXPLORER
-   ======================================== */
-
-.energy-explorer {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-width: 0;
-  margin: 56px 0 0;
-}
-
-/* Year and global consumption */
-
-.explorer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.explorer-year {
-  font-size: clamp(56px, 7vw, 100px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.065em;
-  font-variant-numeric: tabular-nums;
-}
-
-.explorer-total {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-.explorer-total span:first-child {
-  font-size: clamp(22px, 3vw, 38px);
   letter-spacing: -0.04em;
 }
 
-.explorer-total span:last-child {
-  font-size: 12px;
+.chapter-intro {
+  max-width: var(--text-width);
+  margin: 0 auto;
+  font-size: var(--font-body-size);
+  line-height: 1.7;
+}
+
+.source {
+  max-width: var(--text-width);
+  margin: var(--space-md) auto 0;
   color: var(--muted);
-}
-
-/* World map */
-
-.energy-map-container {
-  position: relative;
-  width: 100%;
-  height: clamp(320px, 43vw, 640px);
-  min-width: 0;
-}
-
-.energy-map-container svg {
-  display: block;
-}
-
-/* Timeline */
-
-.explorer-timeline {
-  width: 100%;
-  min-width: 0;
-  margin-top: 16px;
-}
-
-.energy-timeline-container {
-  position: relative;
-  width: 100%;
-  height: clamp(140px, 16vw, 220px);
-  min-width: 0;
-  overflow: visible;
-}
-
-.energy-timeline-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.energy-timeline-inner svg {
-  display: block;
-  overflow: visible;
-}
-
-.energy-timeline-axis {
-  font-family: "Space Mono", monospace;
-  font-size: 11px;
-  fill: var(--muted);
-}
-
-.explorer-instruction {
-  margin: 16px 0 0;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* Integrated slider */
-
-.energy-timeline-slider {
-  position: absolute;
-  display: block;
-  appearance: none;
-  -webkit-appearance: none;
-  height: 20px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: ew-resize;
-  z-index: 3;
-}
-
-.energy-timeline-slider::-webkit-slider-runnable-track {
-  height: 20px;
-  background: transparent;
-}
-
-.energy-timeline-slider::-webkit-slider-thumb {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 20px;
-  height: 20px;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-  cursor: grab;
-}
-
-.energy-timeline-slider::-moz-range-track {
-  height: 20px;
-  background: transparent;
-}
-
-.energy-timeline-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  box-sizing: border-box;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-  cursor: grab;
-}
-
-.energy-timeline-slider:active::-webkit-slider-thumb {
-  cursor: grabbing;
-  background: var(--ink);
-}
-
-.energy-timeline-slider:focus-visible {
-  outline: 1px solid var(--muted);
-  outline-offset: 4px;
-}
-
-/* Dynamic energy mix */
-
-.explorer-energy-mix {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin: 40px 0 16px;
-}
-
-.explorer-energy-mix-item {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.explorer-energy-mix-value {
-  font-size: clamp(28px, 4vw, 54px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-}
-
-.explorer-energy-mix-label {
-  font-size: 13px;
-}
-
-/* Responsive explorer */
-
-@media (max-width: 700px) {
-  .energy-explorer {
-    margin-top: 32px;
-  }
-
-  .energy-map-container {
-    height: clamp(200px, 60vw, 400px);
-  }
-
-  .energy-timeline-container {
-    height: 140px;
-  }
-
-  .explorer-total {
-    align-items: flex-start;
-  }
-
-  .explorer-energy-mix {
-    gap: 12px;
-    margin-top: 28px;
-  }
-
-  .explorer-energy-mix-label {
-    font-size: 11px;
-  }
-
-  .energy-timeline-axis {
-    font-size: 9px;
-  }
-}
-/* ========================================
-   ARTICLE OPENING
-   ======================================== */
-
-.opening-copy {
-  width: 100%;
-  max-width: 760px;
+  font-size: var(--font-caption);
+  line-height: 1.6;
   text-align: left;
 }
 
+.source-note {
+  display: block;
+  margin-top: var(--space-sm);
+}
+
+/* ========================================
+   OPENING
+   ======================================== */
+
+.opening {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-xl) 0;
+}
+
+.opening-copy {
+  width: 100%;
+  max-width: var(--text-width);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  margin-bottom: var(--space-sm);
+  color: var(--muted);
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .opening h1 {
-  margin: 0 0 24px;
-  font-size: clamp(48px, 6vw, 92px);
+  margin: 0 0 18px;
+  font-size: clamp(42px, 5.2vw, 82px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.06em;
@@ -391,937 +153,344 @@ footer {
 .opening-lead {
   max-width: 560px;
   margin: 0;
-  font-size: 16px;
-  line-height: 1.65;
-  text-align: left;
-}
-
-.opening-figure {
-  width: 100%;
-  max-width: 900px;
-  min-width: 0;
-  margin: 24px auto 0;
-  overflow: visible;
-  container-type: inline-size;
-}
-
-.opening-figure .source {
-  max-width: 760px;
-  margin: 16px auto 0;
-  text-align: left;
-}
-/* Energy source labels */
-
-.opening-mobile-legend {
-  display: none;
-}
-
-.opening-fossil {
-  color: var(--fossil);
-}
-
-.opening-nuclear {
-  color: var(--muted);
-}
-
-.opening-renewable {
-  color: var(--renewable);
-}
-
-.opening-figure .source {
-  max-width: 600px;
-  margin: 16px auto 0;
-  text-align: left;
-}
-
-/* Author and publication date */
-
-.opening-byline {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  width: 100%;
-  max-width: 600px;
-  margin-top: 32px;
-  padding-top: 16px;
-  border-top: 1px solid var(--grid);
-  font-size: 12px;
-}
-
-.opening-byline span:last-child {
-  color: var(--muted);
-}
-
-.opening {
-  max-width: 1200px;
-}
-
-.opening-figure {
-  width: 100%;
-  max-width: 1100px;
-  min-width: 0;
-  margin: 24px auto 0;
-  overflow: visible;
-  container-type: inline-size;
-}
-
-.opening-chart {
-  width: 100%;
-  height: clamp(240px, 30vw, 440px);
-  min-width: 0;
-  overflow: visible;
-}
-
-.opening-chart svg {
-  display: block;
-  overflow: visible;
-}
-
-/* Responsive opening */
-
-@media (max-width: 1000px) {
-  .opening-chart {
-    height: 340px;
-  }
-}
-
-@media (max-width: 750px) {
-  .opening-chart {
-    height: 280px;
-  }
-}
-
-@media (max-width: 400px) {
-  .opening-chart {
-    height: 210px;
-  }
-}
-
-/* ========================================
-   ENERGY TRANSITION SCATTERPLOT
-   ======================================== */
-.transition-figure {
-  width: 100%;
-  min-width: 0;
-  margin: 48px 0 0;
-}
-.transition-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 28px;
-  margin-bottom: 32px;
-}
-.transition-controls label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.transition-controls select {
-  font-family: "Space Mono", monospace;
-  font-size: 14px;
-  color: var(--ink);
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--grid);
-  border-radius: 0;
-  padding: 8px 4px;
-  cursor: pointer;
-}
-.transition-controls select:focus-visible {
-  outline: 1px solid var(--muted);
-  outline-offset: 4px;
-}
-.transition-detail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 24px;
-  min-height: 48px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.transition-detail-country {
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--ink);
-}
-.transition-chart {
-  width: 100%;
-  height: clamp(450px, 52vw, 700px);
-  min-width: 0;
-}
-.transition-chart svg {
-  display: block;
-  overflow: visible;
-}
-.transition-axis {
-  font-family: "Space Mono", monospace;
-  font-size: 11px;
-  fill: var(--muted);
-}
-.transition-axis-title {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  fill: var(--ink);
-}
-.transition-quadrant {
-  font-size: 13px;
-  font-weight: 500;
-}
-.transition-country-label {
-  font-size: 12px;
-  font-weight: 500;
-  fill: var(--ink);
-  paint-order: stroke;
-  stroke: var(--paper);
-  stroke-width: 4px;
-  stroke-linejoin: round;
-}
-@media (max-width: 600px) {
-  .transition-figure {
-    margin-top: 32px;
-  }
-  .transition-controls {
-    gap: 20px;
-    margin-bottom: 24px;
-  }
-  .transition-detail {
-    min-height: 100px;
-    gap: 6px 16px;
-    font-size: 11px;
-  }
-  .transition-chart {
-    height: 440px;
-  }
-  .transition-axis {
-    font-size: 9px;
-  }
-  .transition-axis-title,
-  .transition-country-label {
-    font-size: 10px;
-  }
-}
-/* Compact energy explorer */
-
-.energy-explorer {
-  display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr auto;
-  column-gap: 48px;
-  row-gap: 20px;
-  align-items: start;
-  margin-top: 40px;
-}
-
-.explorer-header {
-  grid-column: 1;
-  grid-row: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.explorer-year {
-  font-size: 64px;
-}
-
-.explorer-total {
-  align-items: flex-start;
-}
-
-.explorer-total span:first-child {
-  font-size: 28px;
-}
-
-.energy-map-container {
-  grid-column: 2;
-  grid-row: 1 / 4;
-  align-self: center;
-  height: clamp(320px, 34vw, 480px);
-}
-
-.explorer-timeline {
-  grid-column: 1;
-  grid-row: 2;
-  margin-top: 8px;
-}
-
-.energy-timeline-container {
-  height: 130px;
-}
-
-.explorer-instruction {
-  margin-top: 8px;
-}
-
-.explorer-energy-mix {
-  grid-column: 1;
-  grid-row: 3;
-  gap: 12px;
-  margin: 0;
-}
-
-.explorer-energy-mix-value {
-  font-size: 28px;
-}
-
-.explorer-energy-mix-label {
-  font-size: 11px;
-}
-
-.energy-explorer .source {
-  grid-column: 1 / -1;
-  grid-row: 4;
-  margin-top: 0;
-}
-
-/* Mobile layout */
-
-@media (max-width: 850px) {
-  .energy-explorer {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .explorer-header {
-    width: 100%;
-    flex-direction: row;
-    justify-content: space-between;
-  }
-
-  .explorer-year {
-    font-size: 44px;
-  }
-
-  .explorer-total span:first-child {
-    font-size: 22px;
-  }
-
-  .energy-map-container {
-    height: clamp(200px, 52vw, 380px);
-  }
-
-  .energy-timeline-container {
-    height: 110px;
-  }
-
-  .explorer-energy-mix {
-    width: 100%;
-  }
-}
-/* ========================================
-   EDITORIAL GRID
-   ======================================== */
-
-.chapter {
-  max-width: 1100px;
-  margin-inline: auto;
-  padding-top: 72px;
-  padding-bottom: 48px;
-}
-
-.chapter h2 {
-  max-width: 600px;
-  margin: 0 auto 16px;
-  font-size: clamp(26px, 2.8vw, 38px);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.04em;
-}
-
-.chapter-intro {
-  max-width: 600px;
-  margin: 0 auto;
-  font-size: 16px;
+  font-size: var(--font-body-size);
   line-height: 1.7;
 }
 
-.conclusion {
-  max-width: 600px;
-  margin-inline: auto;
-  padding: 72px 0;
-}
+/* ========================================
+   SHARED LEGEND
+   ======================================== */
 
-.conclusion p {
-  font-size: clamp(28px, 3.2vw, 46px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.045em;
-  margin: 0;
-}
-
-footer {
-  max-width: 600px;
-  margin-inline: auto;
-}
-
-@media (max-width: 700px) {
-  .chapter {
-    padding-top: 48px;
-    padding-bottom: 32px;
-  }
-
-  .chapter h2 {
-    font-size: 28px;
-  }
-
-  .chapter-intro {
-    font-size: 15px;
-  }
-}
-.opening {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 48px 0 64px;
-  gap: 0;
-}
-
-.opening-copy {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.opening h1 {
-  font-size: clamp(42px, 5.2vw, 82px);
-  margin: 16px 0 24px;
-  letter-spacing: -0.06em;
-}
-
-.opening-figure {
-  width: 100%;
-  max-width: 900px;
-  margin: 24px auto 0;
-  overflow: visible;
-}
-
-.opening-chart {
-  overflow: visible;
-}
-
-.opening-chart svg {
-  overflow: visible;
-}
-
-.opening-figure .source {
-  max-width: 600px;
-  margin: 16px auto 0;
-  text-align: left;
-}
-.opening .eyebrow {
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  margin-bottom: 16px;
-  color: var(--muted);
-}
-
-.opening h1 {
-  margin: 0 0 18px;
-}
-
-.opening-figure .source {
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-/* Country energy explorer */
-
-.energy-explorer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-  gap: 0;
-  margin: 32px auto 0;
-}
-
-/* World map */
-
-.energy-map-container {
-  width: 100%;
-  min-width: 0;
-  height: clamp(280px, 42vw, 520px);
-  align-self: center;
-}
-
-/* Shared control area */
-
-.explorer-controls {
-  width: 100%;
-  max-width: 760px;
-  min-width: 0;
-  margin: 0 auto;
-}
-
-/* Year and total consumption */
-
-.explorer-header {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 0 0 12px;
-}
-
-.explorer-year {
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
-.explorer-total {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  gap: 4px;
-}
-
-.explorer-total span:first-child {
-  font-size: clamp(18px, 2.2vw, 26px);
-  letter-spacing: -0.04em;
-}
-
-.explorer-total span:last-child {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-/* Timeline */
-
-.explorer-timeline {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-}
-
-.energy-timeline-container {
-  width: 100%;
-  min-width: 0;
-  height: 110px;
-}
-
-.explorer-instruction {
-  margin: 8px 0 0;
-  font-size: 11px;
-  color: var(--muted);
-}
-
-/* Energy mix */
-
-.explorer-energy-mix {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: 100%;
-  gap: 12px;
-  margin: 28px 0 0;
-}
-
-.explorer-energy-mix-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.explorer-energy-mix-item:nth-child(2) {
-  text-align: center;
-  align-items: center;
-}
-
-.explorer-energy-mix-item:last-child {
-  text-align: right;
-  align-items: flex-end;
-}
-
-.explorer-energy-mix-value {
-  font-size: clamp(22px, 3vw, 32px);
-  font-weight: 400;
-  letter-spacing: -0.04em;
-}
-
-.explorer-energy-mix-label {
-  font-size: 12px;
-}
-
-/* Caption */
-
-.energy-explorer .source {
-  width: 100%;
-  max-width: 760px;
-  margin: 24px auto 0;
-  text-align: left;
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-  .energy-explorer {
-    margin-top: 20px;
-  }
-
-  .energy-map-container {
-    height: clamp(170px, 56vw, 330px);
-  }
-
-  .explorer-header {
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .explorer-year {
-    font-size: 34px;
-  }
-
-  .explorer-total span:first-child {
-    font-size: 20px;
-  }
-
-  .explorer-total span:last-child {
-    font-size: 10px;
-  }
-
-  .energy-timeline-container {
-    height: 100px;
-  }
-
-  .explorer-energy-mix {
-    gap: 8px;
-    margin-top: 20px;
-  }
-
-  .explorer-energy-mix-value {
-    font-size: 23px;
-  }
-
-  .explorer-energy-mix-label {
-    font-size: 11px;
-  }
-
-  .energy-explorer .source {
-    margin-top: 20px;
-    font-size: 10px;
-  }
-}
-/* Vertical hero charts on narrow containers */
-
-@container (width < 600px) {
-  .opening-chart {
-    height: 900px;
-  }
-
-  .opening-figure .source {
-    margin-top: 16px;
-  }
-}
-
-/* Global energy area chart */
-
-.global-area-figure {
-  width: 100%;
-  max-width: 1000px;
-  min-width: 0;
-  margin: 48px auto 0;
-}
-
-.global-area-chart {
-  width: 100%;
-  min-width: 0;
-  height: clamp(340px, 36vw, 480px);
-}
-
-.global-area-axis {
-  font-family: "Space Mono", monospace;
-  font-size: 11px;
-  fill: var(--muted);
-}
-
-/* Legend */
-
-.global-area-legend {
+.energy-legend {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 28px;
-  margin-top: 16px;
-  font-size: 13px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px 24px;
+
+  width: 100%;
+  max-width: var(--text-width);
+  margin: var(--space-md) auto 0;
+
+  font-size: var(--font-small);
 }
 
-.legend-fossil {
-  color: var(--fossil);
+.energy-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
 }
 
-.legend-nuclear {
-  color: #777972;
-}
-
-.legend-renewable {
-  color: var(--renewable);
-}
-
-.legend-unallocated {
-  color: var(--muted);
-}
-
-.legend-unallocated::before {
-  content: "";
+.energy-legend-swatch {
   display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 6px;
-  background: var(--unallocated);
-  border: 1px solid var(--grid);
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
 }
 
-.global-area-figure .source {
-  max-width: 600px;
-  margin: 24px auto 0;
-  text-align: left;
-}
+/* ========================================
+   SHARED NAVIGATION
+   ======================================== */
 
-/* Tooltip */
-
-.global-area-tooltip-year {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 18px;
-  font-weight: 500;
-  fill: var(--ink);
-}
-
-.global-area-tooltip-label {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 11px;
-}
-
-.global-area-tooltip-value {
-  font-family: "Space Mono", monospace;
-  font-size: 10px;
-  fill: var(--ink);
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-  .global-area-figure {
-    margin-top: 28px;
-  }
-
-  .global-area-chart {
-    height: 300px;
-  }
-
-  .global-area-axis {
-    font-size: 10px;
-  }
-
-  .global-area-legend {
-    font-size: 11px;
-    gap: 8px 16px;
-    margin-top: 12px;
-  }
-
-  .global-area-figure .source {
-    margin-top: 16px;
-  }
-}
-
-/* Historical map snapshots */
-
-.snapshot-explorer {
+.energy-navigation {
+  display: flex;
   width: 100%;
-  min-width: 0;
-  margin-top: 40px;
-}
-
-/* Year navigation */
-
-.snapshot-years {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto 24px;
+  max-width: var(--text-width);
+  margin: 0 auto var(--space-lg);
   border-bottom: 1px solid var(--grid);
 }
 
-.snapshot-year {
+.energy-navigation button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+
   appearance: none;
   background: transparent;
   border: none;
-  border-bottom: 2px solid transparent;
   border-radius: 0;
-  padding: 12px 4px;
-  min-height: 44px;
+  border-bottom: 2px solid transparent;
+
   margin-bottom: -1px;
-  font-family: "Space Mono", monospace;
-  font-size: 15px;
+  padding: 12px 6px;
+
   color: var(--muted);
+  font-family: var(--font-body);
+  font-size: var(--font-small);
   cursor: pointer;
 }
 
-.snapshot-year.active {
+.energy-navigation button.active {
   color: var(--ink);
   border-bottom-color: var(--ink);
 }
 
-.snapshot-year:hover {
+.energy-navigation button:hover {
   color: var(--ink);
 }
 
-.snapshot-year:focus-visible {
+.energy-navigation button:focus-visible {
   outline: 2px solid var(--renewable);
   outline-offset: -3px;
 }
 
-/* Map */
+/* ========================================
+   SHARED PIE CHARTS
+   ======================================== */
 
-.snapshot-explorer .energy-map-container {
+.pie-figure {
+  width: 100%;
+  max-width: var(--pie-width);
+  min-width: 0;
+  margin: var(--space-lg) auto 0;
+  container-type: inline-size;
+}
+
+.pie-chart {
   width: 100%;
   min-width: 0;
-  height: clamp(280px, 42vw, 520px);
+  height: clamp(340px, 30vw, 390px);
 }
 
-/* Annotations */
-
-.snapshot-annotations {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-  width: 100%;
-  max-width: 760px;
-  margin: 16px auto 0;
-}
-
-.snapshot-country {
-  font-size: 17px;
+.pie-year {
+  font-size: 15px;
   font-weight: 500;
-  color: var(--ink);
+  fill: var(--ink);
 }
 
-.snapshot-annotation p {
-  margin: 6px 0 0;
+.pie-description {
+  font-size: 12px;
+  fill: var(--muted);
+}
+
+.pie-share {
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  fill: var(--ink);
+}
+
+.pie-value {
   font-size: 13px;
-  line-height: 1.6;
-  color: var(--muted);
+  fill: var(--ink);
 }
 
-/* Legend */
+/* ========================================
+   HISTORICAL MAP
+   ======================================== */
 
-.snapshot-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 28px;
-  margin: 32px auto 0;
-  font-size: 13px;
+.snapshot-explorer {
+  width: 100%;
+  min-width: 0;
+  margin-top: var(--space-md);
 }
 
-.snapshot-explorer .source {
-  max-width: 600px;
-  margin: 20px auto 0;
+.energy-map-container {
+  width: 100%;
+  min-width: 0;
+  height: clamp(320px, 45vw, 520px);
 }
-
-/* Mobile */
-
-@media (max-width: 600px) {
-  .snapshot-explorer {
-    margin-top: 24px;
-  }
-
-  .snapshot-years {
-    margin-bottom: 12px;
-  }
-
-  .snapshot-year {
-    font-size: 13px;
-    padding: 10px 2px;
-  }
-
-  .snapshot-explorer .energy-map-container {
-    height: clamp(170px, 56vw, 330px);
-  }
-
-  .snapshot-annotations {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 12px;
-  }
-
-  .snapshot-country {
-    font-size: 15px;
-  }
-
-  .snapshot-annotation p {
-    font-size: 13px;
-  }
-
-  .snapshot-legend {
-    font-size: 11px;
-    gap: 8px 20px;
-    margin-top: 24px;
-  }
-}
-
-/* Editorial map annotations */
 
 .map-annotation-line {
   fill: none;
-  stroke: #85857e;
-  stroke-width: 0.3px;
-  stroke-opacity: 1;
+  stroke: #a5a59c;
+  stroke-width: 0.6px;
+  stroke-opacity: 0.65;
 }
 
 .map-annotation-country {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
   fill: var(--ink);
-  paint-order: stroke;
-  stroke: var(--paper);
-  stroke-width: 4px;
-  stroke-linejoin: round;
 }
 
 .map-annotation-text {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-body);
   font-size: 12px;
   font-weight: 400;
   fill: var(--ink);
 }
 
 .map-selected-country {
-  font-family: "Space Mono", monospace;
-  font-size: 11px;
+  font-family: var(--font-data);
+  font-size: var(--font-axis);
   fill: var(--ink);
-  paint-order: stroke;
-  stroke: var(--paper);
-  stroke-width: 4px;
 }
 
-/* Map container */
+/* ========================================
+   ENERGY COMPARISON
+   ======================================== */
 
-.snapshot-explorer .energy-map-container {
-  height: clamp(320px, 45vw, 560px);
+.energy-comparison {
+  width: 100%;
+  min-width: 0;
+  margin-top: var(--space-md);
 }
 
-/* Mobile */
+.energy-comparison-figure {
+  width: 100%;
+}
+
+.energy-comparison-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+  gap: 36px;
+  align-items: stretch;
+}
+
+/* World */
+
+.energy-world {
+  min-width: 0;
+}
+
+.energy-world h3 {
+  margin: 0 0 12px 48px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.energy-world-chart {
+  width: 100%;
+  min-width: 0;
+  height: 468px;
+}
+
+/* Countries */
+
+.energy-country-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  min-width: 0;
+}
+
+.energy-country {
+  min-width: 0;
+}
+
+.energy-country h3 {
+  margin: 0 0 4px 44px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.energy-country-chart {
+  width: 100%;
+  height: 134px;
+  min-width: 0;
+}
+
+/* Shared chart elements */
+
+.energy-gridline {
+  stroke: var(--grid);
+  stroke-width: 0.6px;
+}
+
+.energy-axis {
+  font-family: var(--font-data);
+  font-size: var(--font-axis);
+  fill: var(--muted);
+}
+
+/* ========================================
+   CONCLUSION
+   ======================================== */
+
+.conclusion {
+  max-width: var(--text-width);
+  margin-inline: auto;
+  padding: var(--space-xxl) 0;
+}
+
+.conclusion p {
+  margin: 0;
+  font-size: clamp(28px, 3.2vw, 46px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.renewable-text {
+  color: var(--renewable);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+footer {
+  max-width: var(--text-width);
+  margin-inline: auto;
+  color: var(--muted);
+  font-size: var(--font-caption);
+  line-height: 1.6;
+}
+
+footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE: TABLET
+   ======================================== */
+
+@media (max-width: 1100px) {
+  .article {
+    padding: 32px 5% 48px;
+  }
+
+  .energy-comparison-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .energy-world-chart {
+    height: 380px;
+  }
+
+  .energy-country-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+
+  .energy-country-chart {
+    height: 150px;
+  }
+}
+
+/* ========================================
+   RESPONSIVE: MOBILE
+   ======================================== */
 
 @media (max-width: 700px) {
-  .snapshot-explorer .energy-map-container {
-    height: clamp(280px, 68vw, 460px);
+  :root {
+    --font-body-size: 15px;
+    --font-small: 12px;
+    --font-axis: 10px;
+
+    --space-md: 20px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-xxl: 48px;
+  }
+
+  .article {
+    padding: 24px 20px 40px;
+  }
+
+  .chapter h2 {
+    font-size: 28px;
+  }
+
+  .energy-map-container {
+    height: clamp(320px, 68vw, 460px);
   }
 
   .map-annotation-country {
@@ -1332,204 +501,50 @@ footer {
     font-size: 11px;
   }
 
-  .map-selected-country {
-    font-size: 10px;
-  }
-}
-
-/* Area chart legend */
-
-.global-area-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: center;
-  max-width: 600px;
-  margin: 20px auto 0;
-  gap: 12px 24px;
-  font-size: 13px;
-}
-
-.global-area-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-}
-
-.global-area-legend span::before {
-  content: "";
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  flex-shrink: 0;
-}
-
-.global-area-legend .legend-fossil::before {
-  background: var(--fossil);
-}
-
-.global-area-legend .legend-nuclear::before {
-  background: var(--nuclear);
-}
-
-.global-area-legend .legend-renewable::before {
-  background: var(--renewable);
-}
-
-.global-area-figure {
-  margin-top: 24px;
-}
-
-@media (max-width: 600px) {
-  .global-area-legend {
-    font-size: 12px;
-    gap: 10px 16px;
-    margin-top: 16px;
-  }
-
-  .global-area-legend span {
-    gap: 6px;
-  }
-
-  .global-area-figure {
-    margin-top: 20px;
-  }
-}
-
-/* Country energy small multiples */
-
-.country-multiples {
-  width: 100%;
-  min-width: 0;
-  margin-top: 56px;
-}
-
-.multiples-intro {
-  max-width: 600px;
-  margin: 0 auto;
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-.multiples-intro p {
-  margin: 0;
-}
-
-/* Navigation */
-
-.multiples-tabs {
-  display: flex;
-  max-width: 600px;
-  margin: 28px auto 36px;
-}
-
-.multiples-tabs button {
-  flex: 1;
-  padding: 12px 8px;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--grid);
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.multiples-tabs button.active {
-  color: var(--ink);
-  border-bottom: 2px solid var(--ink);
-}
-
-.multiples-tabs button:hover {
-  color: var(--ink);
-}
-
-/* Small multiples */
-
-.multiples-figure {
-  width: 100%;
-  margin: 0;
-}
-
-.multiples-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.multiple {
-  min-width: 0;
-}
-
-.multiple h3 {
-  margin: 0 0 12px 42px;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.multiple-chart {
-  width: 100%;
-  height: 190px;
-  min-width: 0;
-}
-
-.multiples-gridline {
-  stroke: var(--grid);
-  stroke-width: 0.6px;
-}
-
-.multiples-axis {
-  font-family: "Space Mono", monospace;
-  font-size: 10px;
-  fill: var(--muted);
-}
-
-.multiples-figure .source {
-  max-width: 600px;
-  margin: 20px auto 0;
-}
-
-/* Tablet */
-
-@media (max-width: 1000px) {
-  .multiples-grid {
+  .energy-country-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 20px;
+    gap: 20px 12px;
   }
 
-  .multiple-chart {
-    height: 200px;
-  }
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-  .country-multiples {
-    margin-top: 36px;
+  .energy-world-chart {
+    height: 300px;
   }
 
-  .multiples-intro {
-    font-size: 15px;
+  .energy-country-chart {
+    height: 140px;
   }
 
-  .multiples-tabs {
-    margin: 20px auto 28px;
+  .energy-country h3 {
+    font-size: 13px;
   }
 
-  .multiples-tabs button {
-    font-size: 11px;
+  .energy-legend {
+    gap: 10px 16px;
+  }
+
+  .energy-navigation button {
     padding: 10px 4px;
   }
+}
 
-  .multiples-grid {
+@media (max-width: 380px) {
+  .energy-country-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
   }
 
-  .multiple-chart {
+  .energy-country-chart {
     height: 180px;
+  }
+}
+
+/* Container-based pie chart layout */
+
+@container (width < 600px) {
+  .pie-chart {
+    height: 960px;
+  }
+
+  .pie-share {
+    font-size: 30px;
   }
 }
