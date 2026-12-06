@@ -18,14 +18,13 @@ function App() {
           <h1>Our fossil world</h1>
 
           <p className="opening-lead">
-            The good news: the share of fossil fuels has fallen.
-            <br />
-            The bad news: we consume{" "}
+            The good news: fossil fuels make up a smaller share of global energy
+            use. The bad news: we consume{" "}
             <strong>more than three times as much fossil energy</strong> as we
             did in 1965.
             <br />
             <br />
-            How did we get to this point?
+            How can both be true?
           </p>
         </div>
 
@@ -44,12 +43,13 @@ function App() {
       {/* 02: GEOGRAPHY OF ENERGY */}
 
       <section className="chapter map-chapter">
-        <h2>Who consumes the most energy?</h2>
+        <h2>A changing energy landscape</h2>
 
         <p className="chapter-intro">
-          In 1965, the United States was the largest energy consumer in the
-          world. Today, China consumes more energy than any other country. How
-          has this changed over time?
+          In 1965, the United States alone accounted for around a third of
+          global energy consumption. By 2024, China had become the world's
+          largest energy consumer. Over six decades, the geography of energy
+          consumption has changed profoundly.
         </p>
 
         <EnergyLegend />
@@ -63,11 +63,10 @@ function App() {
         <h2>The demand for more</h2>
 
         <p className="chapter-intro">
-          Over the past six decades, we have changed the way we produce energy,
-          expanding our use of nuclear power and renewables. But we have also
-          dramatically increased the amount of energy we consume. So far,
-          renewables have largely added to our energy supply rather than
-          replaced fossil fuels.
+          The shift towards nuclear power and renewables has taken place
+          alongside a growing demand for energy. But not all countries have
+          followed the same path. While some already consumed vast amounts of
+          energy in 1965, others saw their consumption rise much later.
         </p>
 
         <EnergyLegend />
@@ -81,9 +80,9 @@ function App() {
         <h2>What if demand had never grown?</h2>
 
         <p className="chapter-intro">
-          Imagine we still consumed as much energy as we did in 1965, but had
-          access to the amount of renewable and nuclear energy we use today. How
-          much fossil energy would we still need?
+          Imagine a world with the energy demand of 1965 and the renewable and
+          nuclear energy supply of 2024. How much fossil energy would we still
+          need?
         </p>
 
         <EnergyLegend />
@@ -116,16 +115,25 @@ function App() {
       </section>
 
       <footer>
-        Source:{" "}
+        Data:{" "}
         <a
-          href="https://ourworldindata.org/energy"
+          href="https://github.com/owid/energy-data"
           target="_blank"
           rel="noreferrer"
         >
-          Our World in Data
+          Our World in Data, Energy dataset
         </a>
-        {" · "}Global primary energy consumption
-        {" · "}1965–2024
+        {" (CC BY 4.0) · 1965–2024"}
+        <br />
+        Created as part of the{" "}
+        <a
+          href="https://www.react-graph-gallery.com/react-d3-dataviz-course"
+          target="_blank"
+          rel="noreferrer"
+        >
+          D3 ❤️ React course
+        </a>
+        .
       </footer>
     </main>
   );

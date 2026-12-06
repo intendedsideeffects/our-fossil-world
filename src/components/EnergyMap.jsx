@@ -1,8 +1,8 @@
-import { useRef, useMemo, useState } from "react";
+import { useRef, useMemo } from "react";
 import * as d3 from "d3";
 import { feature } from "topojson-client";
 import { useDimensions } from "../hooks/use-dimensions";
-import { countryData, storyColors, formatTWh } from "../data/energy-story";
+import { countryData, storyKeys, storyColors } from "../data/energy-story";
 import world from "../data/world.json";
 
 const countries = feature(world, world.objects.countries);
@@ -32,10 +32,7 @@ const pie = d3
   .value((d) => d.value);
 
 export const EnergyMap = ({ width, height, year, annotations = [] }) => {
-  const [hoveredCountry, setHoveredCountry] = useState(null);
-
   const compact = width < 600;
-
   const annotationSpace = compact ? 90 : 0;
 
   const projection = useMemo(() => {
@@ -105,68 +102,23 @@ export const EnergyMap = ({ width, height, year, annotations = [] }) => {
         ))}
       </g>
 
-      {/* Country pies */}
+      {/* Proportional pie charts */}
 
-      <g>
+      <g className="map-pies">
         {selectedCountries.map((d) => {
           const r = radius(d.total);
 
-          const segments = pie([
-            { key: "fossil", value: d.fossil },
-            { key: "nuclear", value: d.nuclear },
-            { key: "renewable", value: d.renewable },
-          ]);
+          const segments = pie(
+            storyKeys.map((key) => ({
+              key,
+              value: d[key],
+            })),
+          );
 
           const arc = d3.arc().innerRadius(0).outerRadius(r);
 
-          const isHovered =
-            hoveredCountry?.country === d.country &&
-            hoveredCountry?.year === year;
-
           return (
-            <g
-              key={d.country}
-              transform={`translate(${d.position})`}
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") {
-                  setHoveredCountry({
-                    country: d.country,
-                    year,
-                  });
-                }
-              }}
-              onPointerLeave={(event) => {
-                if (event.pointerType === "mouse") {
-                  setHoveredCountry(null);
-                }
-              }}
-              onClick={() =>
-                setHoveredCountry(
-                  isHovered ? null : { country: d.country, year },
-                )
-              }
-              onFocus={() =>
-                setHoveredCountry({
-                  country: d.country,
-                  year,
-                })
-              }
-              onBlur={() => setHoveredCountry(null)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-
-                  setHoveredCountry(
-                    isHovered ? null : { country: d.country, year },
-                  );
-                }
-              }}
-              tabIndex={0}
-              role="button"
-              aria-label={`${d.country}, ${formatTWh(d.total)} TWh`}
-              opacity={hoveredCountry?.year === year && !isHovered ? 0.4 : 1}
-              style={{ cursor: "pointer" }}
-            >
+            <g key={d.country} transform={`translate(${d.position})`}>
               {segments.map((segment) => (
                 <path
                   key={segment.data.key}
@@ -176,15 +128,6 @@ export const EnergyMap = ({ width, height, year, annotations = [] }) => {
                   strokeWidth={0.5}
                 />
               ))}
-
-              <title>
-                {`${d.country}
-${year}
-Total: ${formatTWh(d.total)} TWh
-Fossil fuels: ${d3.format(".1%")(d.fossil / d.total)}
-Nuclear: ${d3.format(".1%")(d.nuclear / d.total)}
-Renewables: ${d3.format(".1%")(d.renewable / d.total)}`}
-              </title>
             </g>
           );
         })}
@@ -254,47 +197,16 @@ Renewables: ${d3.format(".1%")(d.renewable / d.total)}`}
           );
         })}
       </g>
-
-      {/* Selected country on hover or touch */}
-
-      {hoveredCountry?.year === year &&
-        (() => {
-          const selected = selectedCountries.find(
-            (d) => d.country === hoveredCountry.country,
-          );
-
-          if (!selected) return null;
-
-          return (
-            <g pointerEvents="none">
-              <text
-                x={width / 2}
-                y={16}
-                textAnchor="middle"
-                className="map-selected-country"
-              >
-                {selected.country} · {formatTWh(selected.total)} TWh
-              </text>
-            </g>
-          );
-        })()}
     </svg>
   );
 };
 
 export const ResponsiveEnergyMap = (props) => {
   const chartRef = useRef(null);
-
   const { width, height } = useDimensions(chartRef);
 
   return (
-    <div
-      ref={chartRef}
-      style={{
-        width: "100%",
-        height: "100%",
-      }}
-    >
+    <div ref={chartRef} style={{ width: "100%", height: "100%" }}>
       <EnergyMap width={width} height={height} {...props} />
     </div>
   );
