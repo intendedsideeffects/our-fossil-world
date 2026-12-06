@@ -18,14 +18,12 @@ function App() {
           <h1>Our fossil world</h1>
 
           <p className="opening-lead">
-            The good news: fossil fuels make up a smaller share of global energy
-            use. The bad news: we consume{" "}
-            <strong>more than three times as much fossil energy</strong> as we
-            did in 1965.
-            <br />
-            <br />
-            How can both be true?
+            Fossil fuels make up a smaller share of the world's energy mix than
+            they did sixty years ago. Yet global fossil energy consumption has
+            never been higher.
           </p>
+
+          <p className="opening-lead opening-question">How can both be true?</p>
         </div>
 
         <figure className="pie-figure opening-figure">

@@ -28,7 +28,8 @@ export const EnergyPieComparison = ({
 
   const vertical = width < 600;
   const columnWidth = width / data.length;
-  const labelHeight = 122;
+  const labelHeight = monochrome ? 100 : 122;
+  const annotationHeight = monochrome ? 76 : 0;
 
   const relativeRadii = data.map((d) => Math.sqrt(d.total / referenceTotal));
 
@@ -36,9 +37,13 @@ export const EnergyPieComparison = ({
     ? Math.min(
         width * 0.32,
         110,
-        (height - data.length * labelHeight - 24) / (2 * d3.sum(relativeRadii)),
+        (height - data.length * labelHeight - annotationHeight - 24) /
+          (2 * d3.sum(relativeRadii)),
       )
-    : Math.min(columnWidth * 0.43, (height - labelHeight - 12) / 2);
+    : Math.min(
+        columnWidth * 0.43,
+        (height - labelHeight - annotationHeight - 12) / 2,
+      );
 
   const radius = d3
     .scaleSqrt()
@@ -49,6 +54,10 @@ export const EnergyPieComparison = ({
 
   const positions = data.map((d, i) => {
     const r = radius(d.total);
+
+    if (vertical && monochrome && i === data.length - 1) {
+      cursor += annotationHeight;
+    }
 
     const baseline = vertical ? cursor + 2 * r : height - labelHeight;
 
@@ -64,8 +73,33 @@ export const EnergyPieComparison = ({
     return position;
   });
 
+  const first = data[0];
+  const last = data[data.length - 1];
+  const lastPosition = positions[positions.length - 1];
+
+  const fossilGrowth = last.fossil / first.fossil;
+
+  const annotationX = vertical
+    ? width / 2
+    : Math.min(width - 12, lastPosition.x + lastPosition.r);
+
+  const annotationY = lastPosition.y - lastPosition.r - 44;
+
   return (
     <svg width={width} height={height} role="img" aria-label={label}>
+      {monochrome && (
+        <g
+          transform={`translate(${annotationX}, ${annotationY})`}
+          textAnchor={vertical ? "middle" : "end"}
+        >
+          <text className="pie-growth">{d3.format(".1f")(fossilGrowth)}×</text>
+
+          <text y={20} className="pie-growth-description">
+            as much fossil energy as in {first.year}
+          </text>
+        </g>
+      )}
+
       {data.map((d, i) => {
         const { x, y, baseline, r } = positions[i];
 
@@ -103,18 +137,32 @@ export const EnergyPieComparison = ({
                 {d.label ?? d.year}
               </text>
 
-              <text y={42} className="pie-description">
-                {d.description ?? ""}
-              </text>
+              {monochrome ? (
+                <>
+                  <text y={58} className="opening-pie-amount">
+                    {formatTWh(d.fossil)}
+                  </text>
 
-              <text y={76} className="pie-share">
-                {d3.format(".1%")(fossilShare)}
-              </text>
+                  <text y={80} className="opening-pie-detail">
+                    TWh · {d3.format(".1%")(fossilShare)}
+                  </text>
+                </>
+              ) : (
+                <>
+                  <text y={42} className="pie-description">
+                    {d.description ?? ""}
+                  </text>
 
-              <text y={102} className="pie-value">
-                <tspan className="pie-amount">{formatTWh(d.fossil)}</tspan>
-                <tspan className="pie-unit"> TWh</tspan>
-              </text>
+                  <text y={76} className="pie-share">
+                    {d3.format(".1%")(fossilShare)}
+                  </text>
+
+                  <text y={102} className="pie-value">
+                    <tspan className="pie-amount">{formatTWh(d.fossil)}</tspan>
+                    <tspan className="pie-unit"> TWh</tspan>
+                  </text>
+                </>
+              )}
             </g>
           </g>
         );
