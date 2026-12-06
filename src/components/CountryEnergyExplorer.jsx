@@ -1,68 +1,46 @@
 import { useState } from "react";
-
 import { ResponsiveEnergyMap } from "./EnergyMap";
-import { ResponsiveEnergyTimeline } from "./EnergyTimeline";
-import { worldData, storyColors, formatTWh } from "../data/energy-story";
+import { storyColors } from "../data/energy-story";
+import { getMapAnnotations } from "../data/map-annotations";
 
-const energyMix = [
-  { key: "fossil", label: "Fossil fuels" },
-  { key: "nuclear", label: "Nuclear" },
-  { key: "renewable", label: "Renewables" },
-];
+const years = [1965, 1980, 2000, 2010, 2024];
 
 export const CountryEnergyExplorer = () => {
-  const [year, setYear] = useState(2024);
+  const [year, setYear] = useState(1965);
 
-  const selected = worldData.find((d) => d.year === year);
+  const annotations = getMapAnnotations(year);
 
   return (
-    <figure className="energy-explorer">
-      <div className="explorer-header">
-        <div className="explorer-year">{year}</div>
-
-        {selected && (
-          <div className="explorer-total">
-            <span>{formatTWh(selected.total)} TWh</span>
-            <span>Global energy consumption</span>
-          </div>
-        )}
+    <figure className="energy-explorer snapshot-explorer">
+      <div className="snapshot-years" role="group" aria-label="Select year">
+        {years.map((snapshot) => (
+          <button
+            key={snapshot}
+            type="button"
+            className={`snapshot-year ${year === snapshot ? "active" : ""}`}
+            aria-pressed={year === snapshot}
+            onClick={() => setYear(snapshot)}
+          >
+            {snapshot}
+          </button>
+        ))}
       </div>
 
       <div className="energy-map-container">
-        <ResponsiveEnergyMap year={year} />
+        <ResponsiveEnergyMap year={year} annotations={annotations} />
       </div>
 
-      <div className="explorer-timeline">
-        <div className="energy-timeline-container">
-          <ResponsiveEnergyTimeline year={year} onChange={setYear} />
-        </div>
+      <div className="snapshot-legend">
+        <span style={{ color: storyColors.fossil }}>Fossil fuels</span>
 
-        <p className="explorer-instruction">Drag the timeline to explore.</p>
+        <span style={{ color: "#777972" }}>Nuclear</span>
+
+        <span style={{ color: storyColors.renewable }}>Renewables</span>
       </div>
-
-      {selected && (
-        <div className="explorer-energy-mix">
-          {energyMix.map(({ key, label }) => (
-            <div
-              key={key}
-              className="explorer-energy-mix-item"
-              style={{
-                color: key === "nuclear" ? "#777972" : storyColors[key],
-              }}
-            >
-              <span className="explorer-energy-mix-value">
-                {((selected[key] / selected.total) * 100).toFixed(1)}%
-              </span>
-
-              <span className="explorer-energy-mix-label">{label}</span>
-            </div>
-          ))}
-        </div>
-      )}
 
       <figcaption className="source">
-        Circle area represents national primary energy consumption. Colours
-        indicate energy sources. Selected countries.
+        National primary energy consumption · Circle area represents total
+        consumption. Selected countries.
       </figcaption>
     </figure>
   );
