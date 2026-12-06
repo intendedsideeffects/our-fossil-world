@@ -19,8 +19,8 @@ function App() {
 
           <p className="opening-lead">
             Fossil fuels make up a smaller share of the world's energy mix than
-            they did sixty years ago. Yet global fossil energy consumption has
-            never been higher.
+            they did sixty years ago. Yet global{" "}
+            <strong>fossil energy consumption has never been higher.</strong>
           </p>
 
           <p className="opening-lead opening-question">How can both be true?</p>
@@ -46,8 +46,10 @@ function App() {
         <p className="chapter-intro">
           In 1965, the United States alone accounted for around a third of
           global energy consumption. By 2024, China had become the world's
-          largest energy consumer. Over six decades, the geography of energy
-          consumption has changed profoundly.
+          largest energy consumer. Over six decades,{" "}
+          <strong>
+            the geography of energy consumption has changed profoundly.
+          </strong>
         </p>
 
         <CountryEnergyExplorer />
