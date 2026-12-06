@@ -12,7 +12,7 @@
   --nuclear: #b5b7af;
   --renewable: #397f79;
 
-  --font-body: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
   --font-data: "Space Mono", monospace;
 
   --text-width: 600px;
@@ -29,8 +29,8 @@
 
   --font-body-size: 16px;
   --font-small: 13px;
-  --font-caption: 12px;
-  --font-axis: 11px;
+  --font-caption: 13px;
+  --font-axis: 12px;
 }
 
 /* ========================================
@@ -151,10 +151,8 @@ svg {
 }
 
 .opening-lead {
-  max-width: 560px;
-  margin: 0;
-  font-size: var(--font-body-size);
-  line-height: 1.7;
+  font-size: 18px;
+  line-height: 1.65;
 }
 
 /* ========================================
@@ -259,7 +257,7 @@ svg {
 }
 
 .pie-description {
-  font-size: 12px;
+  font-size: 13px;
   fill: var(--muted);
 }
 
@@ -344,7 +342,7 @@ svg {
 .energy-world h3 {
   margin: 0 0 12px 48px;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .energy-world-chart {
@@ -369,9 +367,8 @@ svg {
 .energy-country h3 {
   margin: 0 0 4px 44px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
 }
-
 .energy-country-chart {
   width: 100%;
   height: 134px;
@@ -386,7 +383,7 @@ svg {
 }
 
 .energy-axis {
-  font-family: var(--font-data);
+  font-family: var(--font-body);
   font-size: var(--font-axis);
   fill: var(--muted);
 }
@@ -540,5 +537,70 @@ footer a {
 
   .pie-share {
     font-size: 30px;
+  }
+}
+
+/* Header typography refinement */
+
+h1 {
+  letter-spacing: -0.04em;
+}
+
+.pie-year {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pie-share {
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.pie-value {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.pie-amount {
+  font-weight: 600;
+}
+
+.pie-unit {
+  font-weight: 400;
+}
+
+header p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+/* Shared figure footer */
+
+.figure-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+
+  max-width: var(--text-width);
+  margin: var(--space-md) auto 0;
+}
+
+.figure-footer .source {
+  flex: 1;
+  margin: 0;
+}
+
+.figure-footer .energy-legend {
+  width: auto;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 700px) {
+  .figure-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
   }
 }

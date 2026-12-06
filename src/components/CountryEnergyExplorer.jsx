@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ResponsiveEnergyMap } from "./EnergyMap";
 import { EnergyNavigation } from "./EnergyNavigation";
+import { EnergyLegend } from "./EnergyLegend";
 import { getMapAnnotations } from "../data/map-annotations";
 
 const years = [1965, 1980, 2000, 2010, 2024];
@@ -28,9 +29,13 @@ export const CountryEnergyExplorer = () => {
         <ResponsiveEnergyMap year={year} annotations={annotations} />
       </div>
 
-      <figcaption className="source">
-        National primary energy consumption (TWh). Circle area represents total
-        consumption. Selected countries.
+      <figcaption className="figure-footer">
+        <p className="source">
+          Circle area represents national energy consumption (TWh). Selected
+          countries.
+        </p>
+
+        <EnergyLegend />
       </figcaption>
     </figure>
   );

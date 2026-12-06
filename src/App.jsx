@@ -34,8 +34,8 @@ function App() {
           </div>
 
           <figcaption className="source">
-            Fossil energy consumption as a share (%) and in TWh. Circle area
-            represents total energy consumption.
+            Circle area represents total energy consumption. The black area
+            represents fossil fuels.
           </figcaption>
         </figure>
       </header>
@@ -52,8 +52,6 @@ function App() {
           consumption has changed profoundly.
         </p>
 
-        <EnergyLegend />
-
         <CountryEnergyExplorer />
       </section>
 
@@ -64,12 +62,11 @@ function App() {
 
         <p className="chapter-intro">
           The shift towards nuclear power and renewables has taken place
-          alongside a growing demand for energy. But not all countries have
-          followed the same path. While some already consumed vast amounts of
-          energy in 1965, others saw their consumption rise much later.
+          alongside a <strong>growing demand for energy</strong>. But not all
+          countries have followed the same path. While some already consumed
+          vast amounts of energy in 1965, others saw their consumption rise much
+          later.
         </p>
-
-        <EnergyLegend />
 
         <CountryEnergyMultiples />
       </section>
@@ -81,26 +78,31 @@ function App() {
 
         <p className="chapter-intro">
           Imagine a world with the energy demand of 1965 and the renewable and
-          nuclear energy supply of 2024. How much fossil energy would we still
-          need?
+          nuclear energy supply of 2024.{" "}
+          <strong>How much fossil energy would we still need?</strong>
         </p>
-
-        <EnergyLegend />
 
         <figure className="pie-figure scenario-figure">
           <div className="pie-chart">
             <ResponsiveEnergyScenario />
           </div>
 
-          <figcaption className="source">
-            Fossil energy consumption as a share (%) and in TWh. Circle area
-            represents total energy consumption.
-            <span className="source-note">
-              The hypothetical scenario combines energy demand in 1965 with
-              renewable and nuclear energy consumption in 2024. The remaining
-              demand is assigned to fossil fuels. This is a mathematical
-              comparison, not a model of a feasible energy system.
-            </span>
+          <figcaption>
+            <div className="figure-footer">
+              <p className="source">
+                Circle area represents total energy use. Percentages show the
+                fossil fuel share.
+              </p>
+
+              <EnergyLegend />
+            </div>
+
+            <p className="source source-note">
+              The hypothetical scenario combines global energy demand in 1965
+              with renewable and nuclear energy consumption in 2024. The
+              remaining demand is assigned to fossil fuels. This is a
+              mathematical comparison, not a model of a feasible energy system.
+            </p>
           </figcaption>
         </figure>
       </section>

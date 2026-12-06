@@ -28,7 +28,7 @@ export const EnergyPieComparison = ({
 
   const vertical = width < 600;
   const columnWidth = width / data.length;
-  const labelHeight = 116;
+  const labelHeight = 122;
 
   const relativeRadii = data.map((d) => Math.sqrt(d.total / referenceTotal));
 
@@ -112,8 +112,9 @@ export const EnergyPieComparison = ({
                 {d3.format(".1%")(fossilShare)}
               </text>
 
-              <text y={96} className="pie-value">
-                {formatTWh(d.fossil)} TWh
+              <text y={102} className="pie-value">
+                <tspan className="pie-amount">{formatTWh(d.fossil)}</tspan>
+                <tspan className="pie-unit"> TWh</tspan>
               </text>
             </g>
           </g>

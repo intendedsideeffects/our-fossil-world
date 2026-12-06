@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import * as d3 from "d3";
 import { useDimensions } from "../hooks/use-dimensions";
 import { EnergyNavigation } from "./EnergyNavigation";
+import { EnergyLegend } from "./EnergyLegend";
 import {
   worldData,
   countryData,
@@ -266,10 +267,14 @@ export const CountryEnergyMultiples = () => {
           </div>
         </div>
 
-        <figcaption className="source">
-          {captions[mode]}
-          {mode !== "share" &&
-            ". Country charts share a common scale. The world chart uses a separate scale."}
+        <figcaption className="figure-footer">
+          <p className="source">
+            {captions[mode]}
+            {mode !== "share" &&
+              ". Country charts share a common scale; World uses a separate scale."}
+          </p>
+
+          <EnergyLegend />
         </figcaption>
       </figure>
     </div>
