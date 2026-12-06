@@ -137,32 +137,19 @@ export const EnergyPieComparison = ({
                 {d.label ?? d.year}
               </text>
 
-              {monochrome ? (
-                <>
-                  <text y={58} className="opening-pie-amount">
-                    {formatTWh(d.fossil)}
-                  </text>
-
-                  <text y={80} className="opening-pie-detail">
-                    TWh · {d3.format(".1%")(fossilShare)}
-                  </text>
-                </>
-              ) : (
-                <>
-                  <text y={42} className="pie-description">
-                    {d.description ?? ""}
-                  </text>
-
-                  <text y={76} className="pie-share">
-                    {d3.format(".1%")(fossilShare)}
-                  </text>
-
-                  <text y={102} className="pie-value">
-                    <tspan className="pie-amount">{formatTWh(d.fossil)}</tspan>
-                    <tspan className="pie-unit"> TWh</tspan>
-                  </text>
-                </>
+              {!monochrome && (
+                <text y={42} className="pie-description">
+                  {d.description ?? ""}
+                </text>
               )}
+
+              <text y={monochrome ? 58 : 78} className="opening-pie-amount">
+                {formatTWh(d.fossil)}
+              </text>
+
+              <text y={monochrome ? 80 : 100} className="opening-pie-detail">
+                TWh · {d3.format(".1%")(fossilShare)}
+              </text>
             </g>
           </g>
         );
