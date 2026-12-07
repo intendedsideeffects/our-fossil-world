@@ -19,8 +19,8 @@ function App() {
 
           <p className="opening-lead">
             Fossil fuels make up a smaller share of the world's energy mix than
-            they did sixty years ago. Yet global{" "}
-            <strong>fossil energy consumption has never been higher.</strong>
+            they did sixty years ago. Yet global fossil energy consumption has{" "}
+            <strong>never been higher.</strong>
           </p>
 
           <p className="opening-lead opening-question">How can both be true?</p>
@@ -44,12 +44,11 @@ function App() {
         <h2>A changing energy landscape</h2>
 
         <p className="chapter-intro">
-          In 1965, the United States alone accounted for around a third of
-          global energy consumption. By 2024, China had become the world's
-          largest energy consumer. Over six decades,{" "}
-          <strong>
-            the geography of energy consumption has changed profoundly.
-          </strong>
+          Behind these global figures lies a story of{" "}
+          <strong>shifting patterns of energy consumption.</strong> While some
+          countries were already major energy consumers in 1965, others
+          experienced rapid growth in the decades that followed. The growth in
+          global energy demand has been far from evenly distributed.
         </p>
 
         <CountryEnergyExplorer />
@@ -77,9 +76,9 @@ function App() {
         <h2>What if demand had never grown?</h2>
 
         <p className="chapter-intro">
-          Imagine a world with the energy demand of 1965 and the renewable and
-          nuclear energy supply of 2024.{" "}
-          <strong>How much fossil energy would we still need?</strong>
+          Imagine a world with the <strong>energy demand of 1965</strong> and
+          the renewable and nuclear energy supply of 2024. How much fossil
+          energy would we still need?
         </p>
 
         <figure className="pie-figure scenario-figure">
