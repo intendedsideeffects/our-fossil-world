@@ -41,7 +41,7 @@ function App() {
       {/* 02: GEOGRAPHY OF ENERGY */}
 
       <section className="chapter map-chapter">
-        <h2>1965–2024</h2>
+        <h2>Energy consumption 1965–2024</h2>
 
         <p className="chapter-intro">
           Compare the world in 1965 with that of 2024. The most striking
