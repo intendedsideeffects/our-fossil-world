@@ -41,14 +41,14 @@ function App() {
       {/* 02: GEOGRAPHY OF ENERGY */}
 
       <section className="chapter map-chapter">
-        <h2>A changing energy landscape</h2>
+        <h2>1965–2024</h2>
 
         <p className="chapter-intro">
-          Behind these global figures lies a story of{" "}
-          <strong>shifting patterns of energy consumption.</strong> While some
-          countries were already major energy consumers in 1965, others
-          experienced rapid growth in the decades that followed. The growth in
-          global energy demand has been far from evenly distributed.
+          Compare the world in 1965 with that of 2024. The most striking
+          difference is not the emergence of renewables or nuclear power, but{" "}
+          <strong>the sheer scale of energy consumption</strong>. Even in many
+          countries with a more diverse energy mix, fossil fuel consumption has
+          continued to grow.
         </p>
 
         <CountryEnergyExplorer />
