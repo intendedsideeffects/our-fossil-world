@@ -651,12 +651,15 @@ header p {
   margin-top: 16px;
 }
 
+.opening-figure {
+  margin-top: 10px;
+}
 .opening-figure .pie-chart {
   height: 430px;
 }
 
 .opening-figure .source {
-  margin-top: 8px;
+  margin-top: 20px;
 }
 
 @media (max-width: 600px) {

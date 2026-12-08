@@ -83,7 +83,7 @@ export const EnergyPieComparison = ({
     ? width / 2
     : Math.min(width - 12, lastPosition.x + lastPosition.r);
 
-  const annotationY = lastPosition.y - lastPosition.r - 44;
+  const annotationY = lastPosition.y - lastPosition.r - 50;
 
   return (
     <svg width={width} height={height} role="img" aria-label={label}>
