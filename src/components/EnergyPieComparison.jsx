@@ -32,7 +32,7 @@ const getPieLayout = (width, height, data, monochrome) => {
   const vertical = width < 600;
   const columnWidth = width / data.length;
   const labelHeight = monochrome ? 100 : 122;
-  const annotationHeight = monochrome ? 76 : 0;
+  const annotationHeight = width < 600 ? 100 : 115;
 
   const relativeRadii = data.map((d) => Math.sqrt(d.total / referenceTotal));
 
@@ -92,7 +92,7 @@ const getComparisonLayout = (width, height, data) => {
     0,
     Math.min(
       columnWidth * 0.38,
-      100,
+      120,
       (height - annotationHeight - labelHeight) / 2,
     ),
   );

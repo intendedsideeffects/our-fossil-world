@@ -288,7 +288,7 @@
 /* Direct comparison of historical and hypothetical consumption. */
 
 .scenario-figure {
-  max-width: 600px;
+  max-width: var(--pie-width);
 }
 
 .scenario-figure .pie-chart {
@@ -303,6 +303,24 @@
   fill: none;
   stroke: #a5a59c;
   stroke-width: 0.8px;
+}
+
+.scenario-figure .pie-chart {
+  height: 455px;
+}
+
+.scenario-caption {
+  max-width: var(--text-width);
+  margin-inline: auto;
+}
+
+.scenario-caption .energy-legend {
+  justify-content: center;
+  margin: 16px auto 0;
+}
+
+.scenario-caption .source-note {
+  margin-top: 32px;
 }
 
 /* ========================================
