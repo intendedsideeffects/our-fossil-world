@@ -1,65 +1,12 @@
-/* ========================================
-   DESIGN TOKENS
-   ======================================== */
-
-:root {
-  --paper: #f5f3ee;
-  --ink: #242625;
-  --muted: #696c65;
-  --grid: #c9cbc4;
-
-  --fossil: #242625;
-  --nuclear: #b5b7af;
-  --renewable: #397f79;
-
-  --font-body: "Inter", sans-serif;
-  --font-data: "Space Mono", monospace;
-
-  --text-width: 600px;
-  --pie-width: 900px;
-  --chapter-width: 1100px;
-  --wide-width: 1280px;
-
-  --space-xs: 8px;
-  --space-sm: 16px;
-  --space-md: 24px;
-  --space-lg: 32px;
-  --space-xl: 48px;
-  --space-xxl: 72px;
-
-  --font-body-size: 16px;
-  --font-small: 13px;
-  --font-caption: 13px;
-  --font-axis: 12px;
-}
+/**
+ * Application-specific styles for the editorial data story.
+ * Defines the article layout, visualisations, shared components
+ * and responsive behaviour.
+ */
 
 /* ========================================
-   BASE
+   ARTICLE & CHAPTER LAYOUT
    ======================================== */
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-}
-
-button {
-  font-family: inherit;
-}
-
-figure {
-  margin: 0;
-  min-width: 0;
-}
-
-svg {
-  display: block;
-}
 
 .article {
   width: 100%;
@@ -68,10 +15,6 @@ svg {
   margin: 0 auto;
   padding: 24px 6% 60px;
 }
-
-/* ========================================
-   EDITORIAL LAYOUT
-   ======================================== */
 
 .chapter {
   width: 100%;
@@ -155,6 +98,10 @@ svg {
   line-height: 1.65;
 }
 
+.opening-question {
+  margin-top: 16px;
+}
+
 /* ========================================
    SHARED LEGEND
    ======================================== */
@@ -233,8 +180,39 @@ svg {
 }
 
 /* ========================================
-   SHARED PIE CHARTS
+   SHARED FIGURE FOOTER
    ======================================== */
+
+/* Align captions and legends within the editorial text width. */
+
+.figure-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+
+  max-width: var(--text-width);
+  margin: var(--space-md) auto 0;
+}
+
+.figure-footer .source {
+  flex: 1;
+  margin: 0;
+}
+
+.figure-footer .energy-legend {
+  width: auto;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================
+   PROPORTIONAL PIE CHARTS
+   ======================================== */
+
+/* Container queries allow the chart layout to respond
+   to its own width rather than the viewport width. */
 
 .pie-figure {
   width: 100%;
@@ -243,6 +221,8 @@ svg {
   margin: var(--space-lg) auto 0;
   container-type: inline-size;
 }
+
+/* Explicit heights provide measurable chart containers. */
 
 .pie-chart {
   width: 100%;
@@ -261,16 +241,48 @@ svg {
   fill: var(--muted);
 }
 
-.pie-share {
-  font-size: 34px;
-  font-weight: 400;
-  letter-spacing: -0.05em;
+.pie-growth {
+  font-family: var(--font-body);
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -1.5px;
   fill: var(--ink);
 }
 
-.pie-value {
+.pie-growth-description {
+  font-family: var(--font-body);
   font-size: 13px;
+  font-weight: 400;
   fill: var(--ink);
+}
+
+.opening-pie-amount {
+  font-family: var(--font-body);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  fill: var(--ink);
+}
+
+.opening-pie-detail {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  fill: var(--muted);
+}
+
+/* Opening chart requires additional space for the annotation. */
+
+.opening-figure {
+  margin-top: 10px;
+}
+
+.opening-figure .pie-chart {
+  height: 430px;
+}
+
+.opening-figure .source {
+  margin-top: 20px;
 }
 
 /* ========================================
@@ -324,6 +336,9 @@ svg {
   width: 100%;
 }
 
+/* minmax(0, ...) and min-width: 0 allow grid items
+   to shrink without overflowing their containers. */
+
 .energy-comparison-layout {
   display: grid;
   grid-template-columns:
@@ -333,7 +348,7 @@ svg {
   align-items: stretch;
 }
 
-/* World */
+/* Global area chart */
 
 .energy-world {
   min-width: 0;
@@ -351,7 +366,7 @@ svg {
   height: 468px;
 }
 
-/* Countries */
+/* National small multiples */
 
 .energy-country-grid {
   display: grid;
@@ -369,13 +384,14 @@ svg {
   font-size: 14px;
   font-weight: 600;
 }
+
 .energy-country-chart {
   width: 100%;
-  height: 134px;
   min-width: 0;
+  height: 134px;
 }
 
-/* Shared chart elements */
+/* Shared SVG axis and gridline styles */
 
 .energy-gridline {
   stroke: var(--grid);
@@ -432,6 +448,8 @@ footer a {
    RESPONSIVE: TABLET
    ======================================== */
 
+/* Stack the global chart above the national small multiples. */
+
 @media (max-width: 1100px) {
   .article {
     padding: 32px 5% 48px;
@@ -459,6 +477,8 @@ footer a {
 /* ========================================
    RESPONSIVE: MOBILE
    ======================================== */
+
+/* Adjust shared typography, spacing and chart layouts. */
 
 @media (max-width: 700px) {
   :root {
@@ -516,7 +536,29 @@ footer a {
   .energy-navigation button {
     padding: 10px 4px;
   }
+
+  .figure-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
 }
+
+@media (max-width: 600px) {
+  .pie-growth {
+    font-size: 34px;
+  }
+
+  .opening-pie-amount {
+    font-size: 28px;
+  }
+
+  .opening-figure .pie-chart {
+    height: 820px;
+  }
+}
+
+/* Use a single column on very narrow screens. */
 
 @media (max-width: 380px) {
   .energy-country-grid {
@@ -528,142 +570,14 @@ footer a {
   }
 }
 
-/* Container-based pie chart layout */
+/* ========================================
+   RESPONSIVE: PIE CHART CONTAINER
+   ======================================== */
+
+/* Responsive height for the stacked scenario pies. */
 
 @container (width < 600px) {
-  .pie-chart {
-    height: 960px;
-  }
-
-  .pie-share {
-    font-size: 30px;
-  }
-}
-
-/* Header typography refinement */
-
-h1 {
-  letter-spacing: -0.04em;
-}
-
-.pie-year {
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.pie-share {
-  font-size: 32px;
-  font-weight: 400;
-}
-
-.pie-value {
-  font-size: 16px;
-  font-weight: 400;
-}
-
-.pie-amount {
-  font-weight: 600;
-}
-
-.pie-unit {
-  font-weight: 400;
-}
-
-header p {
-  font-size: 17px;
-  line-height: 1.7;
-}
-/* Shared figure footer */
-
-.figure-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-
-  max-width: var(--text-width);
-  margin: var(--space-md) auto 0;
-}
-
-.figure-footer .source {
-  flex: 1;
-  margin: 0;
-}
-
-.figure-footer .energy-legend {
-  width: auto;
-  flex-shrink: 0;
-  margin: 0;
-  padding: 0;
-}
-
-@media (max-width: 700px) {
-  .figure-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-sm);
-  }
-}
-/* Opening chart typography */
-
-.pie-growth {
-  font-family: var(--font-body);
-  font-size: 40px;
-  font-weight: 500;
-  letter-spacing: -1.5px;
-  fill: var(--ink);
-}
-
-.pie-growth-description {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 400;
-  fill: var(--ink);
-}
-
-.opening-pie-amount {
-  font-family: var(--font-body);
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -1px;
-  fill: var(--ink);
-}
-
-.opening-pie-detail {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 400;
-  fill: var(--muted);
-}
-
-@media (max-width: 600px) {
-  .pie-growth {
-    font-size: 34px;
-  }
-
-  .opening-pie-amount {
-    font-size: 28px;
-  }
-}
-/* Opening layout refinement */
-
-.opening-question {
-  margin-top: 16px;
-}
-
-.opening-figure {
-  margin-top: 10px;
-}
-.opening-figure .pie-chart {
-  height: 430px;
-}
-
-.opening-figure .source {
-  margin-top: 20px;
-}
-
-@media (max-width: 600px) {
-  .opening-figure .pie-chart {
-    height: 820px;
+  .scenario-figure .pie-chart {
+    height: 780px;
   }
 }

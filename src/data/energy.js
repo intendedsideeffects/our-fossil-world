@@ -1,3 +1,9 @@
+/**
+ * Historical primary energy consumption data (1965–2024).
+ * Source: Our World in Data, Energy dataset.
+ * All energy values are measured in terawatt-hours (TWh).
+ */
+
 export const data = [
   {
     country: "Argentina",

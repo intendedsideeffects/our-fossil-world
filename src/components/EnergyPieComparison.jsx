@@ -1,3 +1,8 @@
+/**
+ * Renders proportional pie charts for comparing energy consumption.
+ * Supports a monochrome fossil fuel view and a full energy mix view.
+ */
+
 import { useRef } from "react";
 import * as d3 from "d3";
 import { useDimensions } from "../hooks/use-dimensions";
@@ -8,6 +13,7 @@ import {
   formatTWh,
 } from "../data/energy-story";
 
+// Use a common reference value for proportional circle sizes.
 const referenceTotal = d3.max(worldData, (d) => d.total);
 
 const pie = d3
@@ -15,17 +21,14 @@ const pie = d3
   .sort(null)
   .value((d) => d.value);
 
-const EnergyPieComparison = ({
-  width,
-  height,
-  data,
-  monochrome = false,
-  label,
-}) => {
-  if (width < 100 || height < 120 || !data.length) {
-    return null;
-  }
+const formatShare = d3.format(".1%");
+const formatGrowth = d3.format(".1f");
 
+/**
+ * Calculates circle sizes and positions for horizontal
+ * and vertical layouts, including space for labels and annotations.
+ */
+const getPieLayout = (width, height, data, monochrome) => {
   const vertical = width < 600;
   const columnWidth = width / data.length;
   const labelHeight = monochrome ? 100 : 122;
@@ -45,6 +48,7 @@ const EnergyPieComparison = ({
         (height - labelHeight - annotationHeight - 12) / 2,
       );
 
+  // A square-root scale makes circle area proportional to energy use.
   const radius = d3
     .scaleSqrt()
     .domain([0, referenceTotal])
@@ -55,6 +59,7 @@ const EnergyPieComparison = ({
   const positions = data.map((d, i) => {
     const r = radius(d.total);
 
+    // Reserve annotation space above the final pie on mobile.
     if (vertical && monochrome && i === data.length - 1) {
       cursor += annotationHeight;
     }
@@ -73,10 +78,30 @@ const EnergyPieComparison = ({
     return position;
   });
 
+  return { vertical, positions };
+};
+
+/**
+ * Renders the chart using dimensions supplied by the responsive wrapper.
+ */
+const EnergyPieComparison = ({
+  width,
+  height,
+  data,
+  monochrome = false,
+  label,
+}) => {
+  if (width < 100 || height < 120 || !data.length) {
+    return null;
+  }
+
+  const { vertical, positions } = getPieLayout(width, height, data, monochrome);
+
   const first = data[0];
   const last = data[data.length - 1];
   const lastPosition = positions[positions.length - 1];
 
+  // Position the growth annotation above the final pie.
   const fossilGrowth = last.fossil / first.fossil;
 
   const annotationX = vertical
@@ -87,12 +112,13 @@ const EnergyPieComparison = ({
 
   return (
     <svg width={width} height={height} role="img" aria-label={label}>
+      {/* Growth annotation for the monochrome opening chart */}
       {monochrome && (
         <g
           transform={`translate(${annotationX}, ${annotationY})`}
           textAnchor={vertical ? "middle" : "end"}
         >
-          <text className="pie-growth">{d3.format(".1f")(fossilGrowth)}×</text>
+          <text className="pie-growth">{formatGrowth(fossilGrowth)}×</text>
 
           <text y={20} className="pie-growth-description">
             as much fossil energy as in {first.year}
@@ -104,9 +130,9 @@ const EnergyPieComparison = ({
         const { x, y, baseline, r } = positions[i];
 
         const fossilShare = d.fossil / d.total;
-
         const arc = d3.arc().innerRadius(0).outerRadius(r);
 
+        // Calculate all segments to preserve their relative proportions.
         const segments = pie(
           storyKeys.map((key) => ({
             key,
@@ -114,24 +140,24 @@ const EnergyPieComparison = ({
           })),
         );
 
+        const visibleSegments = monochrome
+          ? segments.filter((segment) => segment.data.key === "fossil")
+          : segments;
+
         return (
           <g key={i}>
+            {/* Pie segments */}
             <g transform={`translate(${x}, ${y})`}>
-              {segments
-                .filter((segment) =>
-                  monochrome
-                    ? segment.data.key === "fossil"
-                    : storyKeys.includes(segment.data.key),
-                )
-                .map((segment) => (
-                  <path
-                    key={segment.data.key}
-                    d={arc(segment)}
-                    fill={storyColors[segment.data.key]}
-                  />
-                ))}
+              {visibleSegments.map((segment) => (
+                <path
+                  key={segment.data.key}
+                  d={arc(segment)}
+                  fill={storyColors[segment.data.key]}
+                />
+              ))}
             </g>
 
+            {/* Year, description and fossil fuel consumption */}
             <g transform={`translate(${x}, ${baseline})`} textAnchor="middle">
               <text y={24} className="pie-year">
                 {d.label ?? d.year}
@@ -148,7 +174,7 @@ const EnergyPieComparison = ({
               </text>
 
               <text y={monochrome ? 80 : 100} className="opening-pie-detail">
-                TWh · {d3.format(".1%")(fossilShare)}
+                TWh · {formatShare(fossilShare)}
               </text>
             </g>
           </g>
@@ -158,6 +184,7 @@ const EnergyPieComparison = ({
   );
 };
 
+// Measure the container and pass its dimensions to the chart.
 export const ResponsiveEnergyPieComparison = (props) => {
   const chartRef = useRef(null);
   const { width, height } = useDimensions(chartRef);

@@ -1,3 +1,9 @@
+/**
+ * Defines the editorial structure of the data story.
+ * Combines narrative text, responsive visualisations,
+ * methodological notes and source references.
+ */
+
 import { ResponsiveGlobalEnergyPies } from "./components/GlobalEnergyPies";
 import { CountryEnergyExplorer } from "./components/CountryEnergyExplorer";
 import { CountryEnergyMultiples } from "./components/CountryEnergyMultiples";

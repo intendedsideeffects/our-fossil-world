@@ -1,16 +1,38 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
+/**
+ * Global styles and design tokens.
+ * Defines the visual foundation of the application.
+ */
+
+/* Design tokens */
 
 :root {
   --paper: #f5f3ee;
   --ink: #242625;
-  --muted: #777972;
-  --grid: #d3d4cd;
-
-  --fossil: #242625;
-  --nuclear: #b9bab3;
+  --muted: #696c65;
+  --grid: #c9cbc4;
   --renewable: #397f79;
 
-  font-family: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-data: "Space Mono", monospace;
+
+  --text-width: 600px;
+  --pie-width: 900px;
+  --chapter-width: 1100px;
+  --wide-width: 1280px;
+
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-xxl: 72px;
+
+  --font-body-size: 16px;
+  --font-small: 13px;
+  --font-caption: 13px;
+  --font-axis: 12px;
+
+  font-family: var(--font-body);
   color: var(--ink);
   background: var(--paper);
 
@@ -19,6 +41,8 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Global reset */
+
 * {
   box-sizing: border-box;
 }
@@ -26,6 +50,9 @@
 body {
   margin: 0;
   min-width: 320px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
 }
 
 h1,
@@ -33,6 +60,14 @@ h2,
 p,
 figure {
   margin: 0;
+}
+
+figure {
+  min-width: 0;
+}
+
+button {
+  font-family: inherit;
 }
 
 svg {
