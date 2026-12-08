@@ -1,7 +1,6 @@
 /**
  * Compares historical energy consumption with a hypothetical scenario
- * in which energy demand remains at its 1965 level, while nuclear
- * and renewable energy consumption reach their 2024 levels.
+ * using 1965 energy demand and 2024 nuclear and renewable energy values.
  */
 
 import { worldData } from "../data/energy-story";
@@ -10,10 +9,7 @@ import { ResponsiveEnergyPieComparison } from "./EnergyPieComparison";
 const historical = worldData.find((d) => d.year === 1965);
 const current = worldData.find((d) => d.year === 2024);
 
-// Keep total energy demand at its 1965 level.
-// Use nuclear and renewable energy values from 2024.
-// The remaining demand is met by fossil fuels.
-
+// Keep historical demand and assign the remaining demand to fossil fuels.
 const scenario = {
   year: 2024,
   total: historical.total,
@@ -22,8 +18,6 @@ const scenario = {
   fossil: Math.max(0, historical.total - current.renewable - current.nuclear),
 };
 
-// Add display labels to the historical and hypothetical records.
-
 const scenarioData = [
   {
     ...historical,
@@ -31,20 +25,16 @@ const scenarioData = [
     description: "Actual consumption",
   },
   {
-    ...current,
-    label: "2024",
-    description: "Actual consumption",
-  },
-  {
     ...scenario,
-    label: "2024",
-    description: "Hypothetical scenario",
+    label: "Hypothetical scenario",
+    description: "1965 demand, 2024 energy supply",
   },
 ];
 
 export const ResponsiveEnergyScenario = () => (
   <ResponsiveEnergyPieComparison
     data={scenarioData}
+    comparison
     label="Historical and hypothetical global energy consumption"
   />
 );

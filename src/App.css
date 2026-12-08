@@ -285,6 +285,26 @@
   margin-top: 20px;
 }
 
+/* Direct comparison of historical and hypothetical consumption. */
+
+.scenario-figure {
+  max-width: 600px;
+}
+
+.scenario-figure .pie-chart {
+  height: 420px;
+}
+
+.scenario-figure .figure-footer {
+  margin-top: 12px;
+}
+
+.pie-comparison-line {
+  fill: none;
+  stroke: #a5a59c;
+  stroke-width: 0.8px;
+}
+
 /* ========================================
    HISTORICAL MAP
    ======================================== */
@@ -574,10 +594,22 @@ footer a {
    RESPONSIVE: PIE CHART CONTAINER
    ======================================== */
 
-/* Responsive height for the stacked scenario pies. */
+/* Compact scenario comparison on mobile screens. */
 
-@container (width < 600px) {
+@media (max-width: 700px) {
   .scenario-figure .pie-chart {
-    height: 780px;
+    height: calc(190px + min(38cqw, 200px));
+  }
+
+  .scenario-figure .pie-year {
+    font-size: 12px;
+  }
+
+  .scenario-figure .opening-pie-amount {
+    font-size: 24px;
+  }
+
+  .scenario-figure .opening-pie-detail {
+    font-size: 11px;
   }
 }

@@ -92,21 +92,15 @@ function App() {
             <ResponsiveEnergyScenario />
           </div>
 
-          <figcaption>
-            <div className="figure-footer">
-              <p className="source">
-                Circle area represents total energy use. Percentages show the
-                fossil fuel share.
-              </p>
-
-              <EnergyLegend />
-            </div>
+          <figcaption className="scenario-caption">
+            <EnergyLegend />
 
             <p className="source source-note">
-              The hypothetical scenario combines global energy demand in 1965
-              with renewable and nuclear energy consumption in 2024. The
-              remaining demand is assigned to fossil fuels. This is a
-              mathematical comparison, not a model of a feasible energy system.
+              Both circles represent the same total energy consumption. The
+              hypothetical scenario combines 1965 energy demand with renewable
+              and nuclear energy consumption in 2024. The remaining demand is
+              assigned to fossil fuels. This is a mathematical comparison, not a
+              model of a feasible energy system.
             </p>
           </figcaption>
         </figure>
