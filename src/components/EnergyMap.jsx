@@ -31,7 +31,7 @@ const pie = d3
   .sort(null)
   .value((d) => d.value);
 
-export const EnergyMap = ({ width, height, year, annotations = [] }) => {
+const EnergyMap = ({ width, height, year, annotations = [] }) => {
   const compact = width < 600;
   const annotationSpace = compact ? 90 : 0;
 

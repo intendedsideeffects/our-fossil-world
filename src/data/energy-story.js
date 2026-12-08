@@ -36,7 +36,7 @@ const prepareRow = (d) => {
   };
 };
 
-export const storyData = data
+const storyData = data
   .map(prepareRow)
   .filter(
     (d) =>

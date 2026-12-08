@@ -88,7 +88,7 @@ const formatTick = (value, mode) => {
   return formatAxis(value);
 };
 
-export const EnergyArea = ({
+const EnergyArea = ({
   width,
   height,
   data,
@@ -182,7 +182,7 @@ export const EnergyArea = ({
   );
 };
 
-export const ResponsiveEnergyArea = (props) => {
+const ResponsiveEnergyArea = (props) => {
   const chartRef = useRef(null);
   const { width, height } = useDimensions(chartRef);
 

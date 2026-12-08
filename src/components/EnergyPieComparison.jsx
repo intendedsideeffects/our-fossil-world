@@ -15,7 +15,7 @@ const pie = d3
   .sort(null)
   .value((d) => d.value);
 
-export const EnergyPieComparison = ({
+const EnergyPieComparison = ({
   width,
   height,
   data,
