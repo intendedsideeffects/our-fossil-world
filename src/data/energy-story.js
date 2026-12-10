@@ -1,13 +1,12 @@
 /**
- * Prepares the raw energy dataset for the visualisations.
- * Groups energy sources into three categories, separates global
- * and national data, and provides shared formatting functions.
+ * Prepares energy data and defines shared chart colours,
+ * labels and number formats.
  */
 
 import * as d3 from "d3";
 import { data } from "./energy";
 
-// Shared categories, colours and labels for all visualisations.
+// Energy categories used across all charts.
 
 export const storyKeys = ["fossil", "nuclear", "renewable"];
 
@@ -23,67 +22,44 @@ export const storyLabels = {
   renewable: "Renewables",
 };
 
-const fossilKeys = ["coal", "oil", "gas"];
-
-const renewableKeys = ["hydro", "solar", "wind", "biofuel", "other_renewable"];
-
-// Aggregate individual energy sources into three categories.
-// Total consumption is calculated from these categories
-// to keep absolute values and percentage shares consistent.
-
-const prepareRow = (row) => {
-  const fossil = d3.sum(fossilKeys, (key) => row[key]);
-  const nuclear = Number(row.nuclear ?? 0);
-  const renewable = d3.sum(renewableKeys, (key) => row[key]);
-
-  return {
-    country: row.country ?? row.entity,
-    year: Number(row.year),
-    fossil,
-    nuclear,
-    renewable,
-    total: fossil + nuclear + renewable,
-  };
-};
-
-// Remove invalid records and sort chronologically.
+// Combine energy sources and sort by year.
 
 const storyData = data
-  .map(prepareRow)
-  .filter(
-    (d) =>
-      d.country &&
-      Number.isFinite(d.year) &&
-      Number.isFinite(d.total) &&
-      d.total > 0,
-  )
+  .map((row) => {
+    const fossil = row.coal + row.oil + row.gas;
+    const nuclear = row.nuclear;
+
+    const renewable =
+      row.hydro + row.solar + row.wind + row.biofuel + row.other_renewable;
+
+    return {
+      country: row.country,
+      year: row.year,
+      fossil,
+      nuclear,
+      renewable,
+      total: fossil + nuclear + renewable,
+    };
+  })
   .sort((a, b) => a.year - b.year);
 
-// Global time series.
+// Separate global data from individual countries.
 
 export const worldData = storyData.filter((d) => d.country === "World");
 
-// Group national time series by country.
-// Each group includes its most recent record.
-// Countries are sorted by their latest energy consumption.
+const groupedCountries = d3.group(
+  storyData.filter((d) => d.country !== "World"),
+  (d) => d.country,
+);
 
 export const countryData = Array.from(
-  d3.group(
-    storyData.filter((d) => d.country !== "World"),
-    (d) => d.country,
-  ),
-  ([country, values]) => ({
-    country,
-    values,
-    latest: values[values.length - 1],
-  }),
-).sort((a, b) => b.latest.total - a.latest.total);
+  groupedCountries,
+  ([country, values]) => ({ country, values }),
+);
 
-// Shared number formatters for chart labels and axes.
+// Number formatting for labels and axes.
 
 export const formatTWh = d3.format(",.0f");
 
-const formatThousands = d3.format(".3~g");
-
 export const formatAxis = (value) =>
-  value >= 1000 ? `${formatThousands(value / 1000)}k` : formatTWh(value);
+  value >= 1000 ? `${d3.format(".3~g")(value / 1000)}k` : formatTWh(value);

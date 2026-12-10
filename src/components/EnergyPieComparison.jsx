@@ -1,6 +1,6 @@
 /**
- * Renders proportional pie charts for comparing energy consumption.
- * Supports a monochrome opening chart and an annotated scenario comparison.
+ * Renders proportional pie charts for the opening
+ * and hypothetical energy scenario.
  */
 
 import { useRef } from "react";
@@ -25,14 +25,14 @@ const formatGrowth = d3.format(".1f");
 const formatChange = d3.format(".0%");
 
 /**
- * Calculates the layout of the opening chart.
- * Circle areas are proportional to total energy consumption.
+ * Arranges the opening pies horizontally or vertically
+ * depending on the available width.
  */
-const getPieLayout = (width, height, data, monochrome) => {
+const getPieLayout = (width, height, data) => {
   const vertical = width < 600;
   const columnWidth = width / data.length;
-  const labelHeight = monochrome ? 100 : 122;
-  const annotationHeight = width < 600 ? 100 : 115;
+  const labelHeight = 100;
+  const annotationHeight = vertical ? 100 : 115;
 
   const relativeRadii = data.map((d) => Math.sqrt(d.total / referenceTotal));
 
@@ -48,6 +48,7 @@ const getPieLayout = (width, height, data, monochrome) => {
         (height - labelHeight - annotationHeight - 12) / 2,
       );
 
+  // Circle area is proportional to total energy consumption.
   const radius = d3
     .scaleSqrt()
     .domain([0, referenceTotal])
@@ -58,30 +59,29 @@ const getPieLayout = (width, height, data, monochrome) => {
   const positions = data.map((d, i) => {
     const r = radius(d.total);
 
-    if (vertical && monochrome && i === data.length - 1) {
+    // Reserve space for the annotation on mobile.
+    if (vertical && i === data.length - 1) {
       cursor += annotationHeight;
     }
 
     const baseline = vertical ? cursor + 2 * r : height - labelHeight;
 
-    const position = {
+    cursor += 2 * r + labelHeight;
+
+    return {
       x: vertical ? width / 2 : columnWidth * (i + 0.5),
       y: baseline - r,
       baseline,
       r,
     };
-
-    cursor += 2 * r + labelHeight;
-
-    return position;
   });
 
   return { vertical, positions };
 };
 
 /**
- * Keeps the scenario pies side by side at all screen sizes.
- * Uses a local reference value to maximise the available chart space.
+ * Arranges the scenario pies side by side.
+ * Uses a local scale to make the comparison more readable.
  */
 const getComparisonLayout = (width, height, data) => {
   const columnWidth = width / data.length;
@@ -104,11 +104,12 @@ const getComparisonLayout = (width, height, data) => {
 
   const positions = data.map((d, i) => {
     const r = radius(d.total);
+    const y = annotationHeight + maxRadius;
 
     return {
       x: columnWidth * (i + 0.5),
-      y: annotationHeight + maxRadius,
-      baseline: annotationHeight + maxRadius + r,
+      y,
+      baseline: y + r,
       r,
     };
   });
@@ -117,13 +118,12 @@ const getComparisonLayout = (width, height, data) => {
 };
 
 /**
- * Renders the chart using dimensions supplied by the responsive wrapper.
+ * Renders pie segments, annotations and consumption labels.
  */
 const EnergyPieComparison = ({
   width,
   height,
   data,
-  monochrome = false,
   comparison = false,
   label,
 }) => {
@@ -133,16 +133,13 @@ const EnergyPieComparison = ({
 
   const { vertical, positions } = comparison
     ? getComparisonLayout(width, height, data)
-    : getPieLayout(width, height, data, monochrome);
+    : getPieLayout(width, height, data);
 
   const first = data[0];
   const last = data[data.length - 1];
-
-  const firstPosition = positions[0];
   const lastPosition = positions[positions.length - 1];
 
   const fossilGrowth = last.fossil / first.fossil;
-  const fossilChange = fossilGrowth - 1;
 
   // Position the opening annotation above the final pie.
   const annotationX = vertical
@@ -153,8 +150,28 @@ const EnergyPieComparison = ({
 
   return (
     <svg width={width} height={height} role="img" aria-label={label}>
-      {/* Opening growth annotation */}
-      {monochrome && (
+      {/* Scenario or opening annotation */}
+      {comparison ? (
+        <g textAnchor="middle">
+          <text x={width / 2} y={40} className="pie-growth">
+            {formatChange(fossilGrowth - 1)}
+          </text>
+
+          <text x={width / 2} y={60} className="pie-growth-description">
+            fossil energy compared with {first.year}
+          </text>
+
+          <path
+            d={`
+              M ${positions[0].x} 88
+              V 78
+              H ${lastPosition.x}
+              V 88
+            `}
+            className="pie-comparison-line"
+          />
+        </g>
+      ) : (
         <g
           transform={`translate(${annotationX}, ${annotationY})`}
           textAnchor={vertical ? "middle" : "end"}
@@ -167,36 +184,12 @@ const EnergyPieComparison = ({
         </g>
       )}
 
-      {/* Scenario comparison annotation */}
-      {comparison && (
-        <g textAnchor="middle">
-          <text x={width / 2} y={40} className="pie-growth">
-            {formatChange(fossilChange)}
-          </text>
-
-          <text x={width / 2} y={60} className="pie-growth-description">
-            fossil energy compared with {first.year}
-          </text>
-
-          <path
-            d={`
-              M ${firstPosition.x} 88
-              V 78
-              H ${lastPosition.x}
-              V 88
-            `}
-            className="pie-comparison-line"
-          />
-        </g>
-      )}
-
+      {/* Pie charts and labels */}
       {data.map((d, i) => {
         const { x, y, baseline, r } = positions[i];
 
-        const fossilShare = d.fossil / d.total;
         const arc = d3.arc().innerRadius(0).outerRadius(r);
 
-        // Calculate all segments before selecting visible categories.
         const segments = pie(
           storyKeys.map((key) => ({
             key,
@@ -204,13 +197,13 @@ const EnergyPieComparison = ({
           })),
         );
 
-        const visibleSegments = monochrome
-          ? segments.filter((segment) => segment.data.key === "fossil")
-          : segments;
+        // Only show fossil fuels in the opening chart.
+        const visibleSegments = comparison
+          ? segments
+          : segments.filter((segment) => segment.data.key === "fossil");
 
         return (
           <g key={i}>
-            {/* Pie segments */}
             <g transform={`translate(${x}, ${y})`}>
               {visibleSegments.map((segment) => (
                 <path
@@ -221,30 +214,17 @@ const EnergyPieComparison = ({
               ))}
             </g>
 
-            {/* Chart labels and fossil fuel consumption */}
             <g transform={`translate(${x}, ${baseline})`} textAnchor="middle">
               <text y={24} className="pie-year">
                 {d.label ?? d.year}
               </text>
 
-              {!monochrome && !comparison && (
-                <text y={42} className="pie-description">
-                  {d.description ?? ""}
-                </text>
-              )}
-
-              <text
-                y={monochrome || comparison ? 58 : 78}
-                className="opening-pie-amount"
-              >
+              <text y={58} className="opening-pie-amount">
                 {formatTWh(d.fossil)}
               </text>
 
-              <text
-                y={monochrome || comparison ? 80 : 100}
-                className="opening-pie-detail"
-              >
-                TWh · {formatShare(fossilShare)}
+              <text y={80} className="opening-pie-detail">
+                TWh · {formatShare(d.fossil / d.total)}
               </text>
             </g>
           </g>

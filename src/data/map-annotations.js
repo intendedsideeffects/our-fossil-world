@@ -1,12 +1,10 @@
 /**
  * Defines editorial annotations for selected years on the energy map.
- * Each annotation contains a country, text and a relative position.
+ * Positions use relative coordinates between 0 and 1.
+ * Text is split into lines for SVG rendering.
  */
 
-// Positions use relative coordinates between 0 and 1.
-// Text is split into lines for SVG rendering.
-
-const annotations = {
+export const annotations = {
   1965: [
     {
       country: "United States",
@@ -73,7 +71,3 @@ const annotations = {
     },
   ],
 };
-
-// Return annotations for the selected year or an empty array.
-
-export const getMapAnnotations = (year) => annotations[year] ?? [];

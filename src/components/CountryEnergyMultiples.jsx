@@ -1,7 +1,6 @@
 /**
  * Compares global and national energy consumption using stacked area charts.
  * Supports annual consumption, percentage shares and cumulative consumption.
- * All national charts share a common scale for direct comparison.
  */
 
 import { useRef, useState } from "react";
@@ -18,6 +17,7 @@ import {
 } from "../data/energy-story";
 
 // Countries displayed in the small multiples.
+
 const selectedCountries = [
   "United States",
   "China",
@@ -27,7 +27,12 @@ const selectedCountries = [
   "Brazil",
 ];
 
-// Available chart modes and their corresponding captions.
+const selectedCountryData = selectedCountries.map((name) =>
+  countryData.find((d) => d.country === name),
+);
+
+// Chart modes and captions.
+
 const modes = [
   { value: "annual", label: "Annual consumption" },
   { value: "share", label: "Share of energy" },
@@ -43,73 +48,57 @@ const captions = {
 const formatPercent = d3.format(".0%");
 const formatMillions = d3.format(".2~f");
 
-// Select the national datasets once, preserving their display order.
-const selectedCountryData = selectedCountries
-  .map((name) => countryData.find((d) => d.country === name))
-  .filter(Boolean);
-
 /**
- * Transforms the chronological energy data into the selected measure.
- * Annual consumption uses the original values, shares are normalised,
- * and cumulative consumption adds up all preceding annual values.
+ * Converts annual energy values into shares or cumulative consumption.
  */
 const prepareData = (values, mode) => {
   if (mode === "annual") return values;
 
-  const cumulative = {
-    fossil: 0,
-    nuclear: 0,
-    renewable: 0,
-  };
+  if (mode === "share") {
+    return values.map((d) => ({
+      ...d,
+      fossil: d.fossil / d.total,
+      nuclear: d.nuclear / d.total,
+      renewable: d.renewable / d.total,
+    }));
+  }
+
+  let fossil = 0;
+  let nuclear = 0;
+  let renewable = 0;
 
   return values.map((d) => {
-    if (mode === "share") {
-      return {
-        ...d,
-        fossil: d.fossil / d.total,
-        nuclear: d.nuclear / d.total,
-        renewable: d.renewable / d.total,
-      };
-    }
+    fossil += d.fossil;
+    nuclear += d.nuclear;
+    renewable += d.renewable;
 
-    if (mode === "cumulative") {
-      storyKeys.forEach((key) => {
-        cumulative[key] += d[key];
-      });
-
-      return {
-        ...d,
-        ...cumulative,
-      };
-    }
-
-    return d;
+    return {
+      ...d,
+      fossil,
+      nuclear,
+      renewable,
+    };
   });
 };
 
 /**
- * Calculates the upper limit of the y-axis across one or more datasets.
- * Percentage charts always use a fixed domain from 0 to 1.
+ * Calculates a common y-axis limit for the supplied datasets.
  */
 const getMaxValue = (datasets, mode) => {
   if (mode === "share") return 1;
 
-  const max = d3.max(datasets, (values) =>
-    d3.max(values, (d) => d3.sum(storyKeys, (key) => d[key])),
+  const max = d3.max(
+    datasets.flat(),
+    (d) => d.fossil + d.nuclear + d.renewable,
   );
 
-  return d3
-    .scaleLinear()
-    .domain([0, max || 1])
-    .nice(3)
-    .domain()[1];
+  return d3.scaleLinear().domain([0, max]).nice(3).domain()[1];
 };
 
 // Format axis labels according to the selected measure.
+
 const formatTick = (value, mode) => {
-  if (mode === "share") {
-    return formatPercent(value);
-  }
+  if (mode === "share") return formatPercent(value);
 
   if (value >= 1000000) {
     return `${formatMillions(value / 1000000)}m`;
@@ -120,7 +109,6 @@ const formatTick = (value, mode) => {
 
 /**
  * Renders a single stacked area chart.
- * D3 calculates scales and area paths, while React renders the SVG.
  */
 const EnergyArea = ({
   width,
@@ -135,7 +123,6 @@ const EnergyArea = ({
     return null;
   }
 
-  // Reserve space for axis labels around the plotting area.
   const margin = {
     top: 10,
     right: 8,
@@ -153,7 +140,8 @@ const EnergyArea = ({
     .domain([0, maxValue])
     .range([boundsHeight, 0]);
 
-  // Calculate the lower and upper boundaries of each energy category.
+  // Calculate stacked areas.
+
   const series = d3.stack().keys(storyKeys)(data);
 
   const area = d3
@@ -163,6 +151,7 @@ const EnergyArea = ({
     .y1((d) => yScale(d[1]));
 
   // Reduce the number of axis labels in smaller charts.
+
   const yTicks = mode === "share" ? [0, 0.5, 1] : yScale.ticks(large ? 4 : 2);
 
   const xTicks = large && width > 380 ? [1965, 1980, 2000, 2024] : [1965, 2024];
@@ -175,7 +164,7 @@ const EnergyArea = ({
       aria-label={`${name}: ${mode} energy consumption`}
     >
       <g transform={`translate(${margin.left}, ${margin.top})`}>
-        {/* Horizontal gridlines and y-axis labels */}
+        {/* Y-axis and gridlines */}
         {yTicks.map((tick) => (
           <g key={tick}>
             <line
@@ -198,12 +187,12 @@ const EnergyArea = ({
           </g>
         ))}
 
-        {/* Stacked energy categories */}
+        {/* Stacked areas */}
         {series.map((layer) => (
           <path key={layer.key} d={area(layer)} fill={storyColors[layer.key]} />
         ))}
 
-        {/* X-axis labels */}
+        {/* X-axis */}
         {xTicks.map((year, i) => (
           <text
             key={year}
@@ -222,7 +211,8 @@ const EnergyArea = ({
   );
 };
 
-// Measure the container and pass its dimensions to the chart.
+// Responsive chart wrapper.
+
 const ResponsiveEnergyArea = (props) => {
   const chartRef = useRef(null);
   const { width, height } = useDimensions(chartRef);
@@ -235,13 +225,12 @@ const ResponsiveEnergyArea = (props) => {
 };
 
 /**
- * Combines the global chart and national small multiples.
+ * Combines the world chart and national small multiples.
  * A shared state controls the measure displayed in all charts.
  */
 export const CountryEnergyMultiples = () => {
   const [mode, setMode] = useState("annual");
 
-  // Prepare all datasets using the same selected measure.
   const world = prepareData(worldData, mode);
 
   const countries = selectedCountryData.map(({ country, values }) => ({
@@ -249,8 +238,8 @@ export const CountryEnergyMultiples = () => {
     values: prepareData(values, mode),
   }));
 
-  // The world chart uses its own scale.
-  // All national charts use a shared scale for comparison.
+  // National charts share a scale; the world chart uses its own.
+
   const worldMax = getMaxValue([world], mode);
 
   const countryMax = getMaxValue(
@@ -269,7 +258,6 @@ export const CountryEnergyMultiples = () => {
 
       <figure className="energy-comparison-figure">
         <div className="energy-comparison-layout">
-          {/* Global energy consumption */}
           <div className="energy-world">
             <h3>World</h3>
 
@@ -284,7 +272,6 @@ export const CountryEnergyMultiples = () => {
             </div>
           </div>
 
-          {/* National small multiples */}
           <div className="energy-country-grid">
             {countries.map(({ country, values }) => (
               <div className="energy-country" key={country}>
