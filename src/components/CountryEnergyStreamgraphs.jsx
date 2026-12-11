@@ -170,7 +170,7 @@ const EnergyStreamgraph = ({
   const compact = large && width < 900;
 
   const margin = {
-    top: large ? 28 : 20,
+    top: large ? 28 : 8,
     right: large && !compact ? 230 : 12,
     bottom: compact ? 190 : 28,
     left: large && !compact ? 230 : 12,
@@ -291,20 +291,22 @@ const EnergyStreamgraph = ({
               }
             />
 
-            <text
-              x={xScale(selectedYear)}
-              y={-10}
-              textAnchor={
-                selectedYear < 1970
-                  ? "start"
-                  : selectedYear > 2019
-                    ? "end"
-                    : "middle"
-              }
-              className="streamgraph-cursor-label"
-            >
-              {selectedYear}
-            </text>
+            {large && (
+              <text
+                x={xScale(selectedYear)}
+                y={-10}
+                textAnchor={
+                  selectedYear < 1970
+                    ? "start"
+                    : selectedYear > 2019
+                      ? "end"
+                      : "middle"
+                }
+                className="streamgraph-cursor-label"
+              >
+                {selectedYear}
+              </text>
+            )}
           </>
         )}
 
@@ -359,13 +361,16 @@ export const CountryEnergyStreamgraphs = () => {
         <h2>Patterns of consumption</h2>
 
         <p>
-          Global energy consumption has grown, but{" "}
-          <strong>national patterns vary considerably,</strong> both in overall
-          demand and in the composition of the energy mix.
+          While global energy demand has grown, individual countries show very
+          different patterns of consumption.
         </p>
       </div>
 
       <div className="streamgraph-country-section">
+        <div className="streamgraph-shared-year">
+          <span>{sharedYear ?? ""}</span>
+        </div>
+
         <div className="streamgraph-country-grid">
           {countries.map(({ country, values }, i) => {
             const selectedData = values.find((d) => d.year === sharedYear);
@@ -399,9 +404,8 @@ export const CountryEnergyStreamgraphs = () => {
       <EnergyLegend />
 
       <figcaption className="source">
-        Annual primary energy consumption (TWh). Each chart uses its own scale
-        to show changes in energy consumption over time. Hover over a country to
-        compare absolute values.
+        Each country has its own scale. Hover to compare annual consumption in
+        TWh.
       </figcaption>
     </figure>
   );

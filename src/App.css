@@ -551,7 +551,7 @@ footer a {
 .streamgraph-country-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 24px;
+  gap: 16px 24px;
 }
 
 .streamgraph-country {
@@ -564,8 +564,8 @@ footer a {
   align-items: baseline;
   justify-content: space-between;
   gap: 4px 8px;
-  min-height: 32px;
-  margin: 0 12px 4px;
+  min-height: 18px;
+  margin: 0 12px;
 }
 
 .streamgraph-country h3 {
@@ -618,6 +618,34 @@ footer a {
     max-width: none;
     margin-top: 32px;
   }
+}
+
+.streamgraph-shared-year {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 24px;
+  margin: 0 12px 24px;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.streamgraph-shared-year::before,
+.streamgraph-shared-year::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--grid);
+}
+
+.streamgraph-shared-year span {
+  min-width: 44px;
+  text-align: center;
+}
+
+.streamgraph-shared-year:not(:has(span:not(:empty))) {
+  visibility: hidden;
 }
 
 @container (width < 700px) {
