@@ -63,15 +63,17 @@ function App() {
       {/* 03: GLOBAL AND NATIONAL ENERGY CONSUMPTION */}
 
       <section className="chapter area-chapter">
-        <h2>The demand for more</h2>
+        <div className="streamgraph-intro">
+          <h2>The demand for more</h2>
 
-        <p className="chapter-intro">
-          The shift towards nuclear power and renewables has taken place
-          alongside a <strong>growing demand for energy</strong>. But not all
-          countries have followed the same path. While some already consumed
-          vast amounts of energy in 1965, others saw their consumption rise much
-          later.
-        </p>
+          <p>
+            The growth of nuclear power and renewables has not led to a decline
+            in global fossil fuel consumption. Instead,{" "}
+            <strong>the entire energy system has grown.</strong> Today, the
+            world consumes more energy from fossil fuels alone than it did from
+            all energy sources combined in 1965.
+          </p>
+        </div>
 
         <CountryEnergyStreamgraphs />
       </section>

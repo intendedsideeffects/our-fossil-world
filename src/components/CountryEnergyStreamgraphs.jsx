@@ -159,6 +159,7 @@ const EnergyStreamgraph = ({
   large = false,
   sharedYear,
   onYearChange,
+  showAxis = true,
 }) => {
   const [worldYear, setWorldYear] = useState(2024);
 
@@ -174,6 +175,7 @@ const EnergyStreamgraph = ({
     bottom: compact ? 190 : 28,
     left: large && !compact ? 230 : 12,
   };
+
   const boundsWidth = width - margin.left - margin.right;
   const boundsHeight = height - margin.top - margin.bottom;
 
@@ -223,7 +225,7 @@ const EnergyStreamgraph = ({
     if (large) {
       setWorldYear(2024);
     } else {
-      onYearChange(2024);
+      onYearChange(null);
     }
   };
 
@@ -251,19 +253,20 @@ const EnergyStreamgraph = ({
           <path key={layer.key} d={area(layer)} fill={storyColors[layer.key]} />
         ))}
 
-        {xTicks.map((year) => (
-          <text
-            key={year}
-            x={xScale(year)}
-            y={boundsHeight + 18}
-            textAnchor={
-              year === 1965 ? "start" : year === 2024 ? "end" : "middle"
-            }
-            className="energy-axis"
-          >
-            {year}
-          </text>
-        ))}
+        {showAxis &&
+          xTicks.map((year) => (
+            <text
+              key={year}
+              x={xScale(year)}
+              y={boundsHeight + 18}
+              textAnchor={
+                year === 1965 ? "start" : year === 2024 ? "end" : "middle"
+              }
+              className="energy-axis"
+            >
+              {year}
+            </text>
+          ))}
 
         {large && (
           <EnergyLabels
@@ -335,7 +338,7 @@ const ResponsiveEnergyStreamgraph = (props) => {
 // World and country comparison
 
 export const CountryEnergyStreamgraphs = () => {
-  const [sharedYear, setSharedYear] = useState(2024);
+  const [sharedYear, setSharedYear] = useState(null);
 
   return (
     <figure className="energy-streamgraphs">
@@ -352,9 +355,19 @@ export const CountryEnergyStreamgraphs = () => {
         </div>
       </div>
 
+      <div className="streamgraph-intro">
+        <h2>Patterns of consumption</h2>
+
+        <p>
+          Global energy consumption has grown, but{" "}
+          <strong>national patterns vary considerably,</strong> both in overall
+          demand and in the composition of the energy mix.
+        </p>
+      </div>
+
       <div className="streamgraph-country-section">
         <div className="streamgraph-country-grid">
-          {countries.map(({ country, values }) => {
+          {countries.map(({ country, values }, i) => {
             const selectedData = values.find((d) => d.year === sharedYear);
 
             return (
@@ -374,6 +387,7 @@ export const CountryEnergyStreamgraphs = () => {
                     name={country}
                     sharedYear={sharedYear}
                     onYearChange={setSharedYear}
+                    showAxis={i >= 3}
                   />
                 </div>
               </div>
