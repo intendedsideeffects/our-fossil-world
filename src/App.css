@@ -463,17 +463,18 @@ footer a {
   width: 100%;
   min-width: 0;
   margin: var(--space-xl) auto 0;
-}
-
-.streamgraph-world {
-  max-width: 1280px;
-  min-width: 0;
-  margin-inline: auto;
   container-type: inline-size;
 }
 
+.streamgraph-world {
+  width: 100%;
+  max-width: 1280px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
 .streamgraph-world h3 {
-  margin: 0 0 12px 250px;
+  margin: 0 0 12px 230px;
   font-size: 16px;
   font-weight: 600;
 }
@@ -481,10 +482,8 @@ footer a {
 .streamgraph-world-chart {
   width: 100%;
   min-width: 0;
-  height: 420px;
+  height: 440px;
 }
-
-/* Cursor */
 
 .streamgraph-cursor {
   stroke: var(--ink);
@@ -503,8 +502,6 @@ footer a {
   touch-action: pan-y;
 }
 
-/* Integrated bar chart */
-
 .streamgraph-label-line {
   fill: none;
   stroke: var(--muted);
@@ -515,37 +512,68 @@ footer a {
 
 .streamgraph-bar-text {
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   fill: var(--ink);
 }
+
 .streamgraph-bar-value {
   font-weight: 500;
 }
-/* Country small multiples */
+
+/* Country comparison */
+
+.streamgraph-country-section {
+  width: 100%;
+  max-width: 804px;
+  margin: 80px auto 0;
+}
 
 .streamgraph-country-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px 32px;
-  margin-top: var(--space-xxl);
+  gap: 40px 24px;
 }
 
 .streamgraph-country {
   min-width: 0;
 }
 
+.streamgraph-country-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+  min-height: 32px;
+  margin: 0 12px 4px;
+}
+
 .streamgraph-country h3 {
-  margin: 0 0 8px 12px;
-  font-size: 14px;
-  font-weight: 600;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.streamgraph-country-value {
+  font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .streamgraph-country-chart {
   width: 100%;
   min-width: 0;
-  height: 220px;
+  height: 160px;
+}
+
+.streamgraph-country-cursor {
+  stroke: var(--muted);
+  stroke-width: 0.7px;
+  opacity: 0.7;
 }
 
 .energy-streamgraphs .energy-legend {
@@ -563,28 +591,39 @@ footer a {
     height: 490px;
   }
 
-  .streamgraph-bar-text {
-    font-size: 13px;
+  .streamgraph-country-section {
+    width: calc(100% - 476px);
+    max-width: 804px;
+    margin: 80px auto 0;
   }
 }
 
-@media (max-width: 700px) {
-  .streamgraph-country-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 12px;
+@container (width < 900px) {
+  .streamgraph-world h3 {
+    margin-left: 12px;
   }
 
-  .streamgraph-country-chart {
-    height: 160px;
+  .streamgraph-world-chart {
+    height: 490px;
+  }
+
+  .streamgraph-country-section {
+    width: 100%;
+    max-width: none;
+    margin-top: 64px;
   }
 }
 
-@media (max-width: 380px) {
+@container (width < 420px) {
   .streamgraph-country-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .streamgraph-country-chart {
     height: 180px;
+  }
+
+  .streamgraph-bar-text {
+    font-size: 12px;
   }
 }

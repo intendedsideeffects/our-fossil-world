@@ -1,5 +1,6 @@
 /**
- * Responsive streamgraphs with animated energy consumption bars.
+ * Responsive streamgraphs with animated energy consumption bars
+ * and synchronized country comparisons.
  */
 
 import { useRef, useState } from "react";
@@ -7,6 +8,7 @@ import { useSpring, animated } from "@react-spring/web";
 import * as d3 from "d3";
 import { useDimensions } from "../hooks/use-dimensions";
 import { EnergyLegend } from "./EnergyLegend";
+
 import {
   worldData,
   countryData,
@@ -31,11 +33,6 @@ const countries = selectedCountries.map((name) =>
 
 const worldMax = d3.max(worldData, (d) => d.total);
 
-const countryMax = d3.max(
-  countries.flatMap((d) => d.values),
-  (d) => d.total,
-);
-
 const barMax = d3.max(worldData.flatMap((d) => storyKeys.map((key) => d[key])));
 
 // Animated bar
@@ -43,10 +40,7 @@ const barMax = d3.max(worldData.flatMap((d) => storyKeys.map((key) => d[key])));
 const BarItem = ({ x, y, width, color }) => {
   const springProps = useSpring({
     to: { width },
-    config: {
-      friction: 10,
-      bounce: 0,
-    },
+    config: { friction: 10, bounce: 0 },
   });
 
   return (
@@ -60,7 +54,7 @@ const BarItem = ({ x, y, width, color }) => {
   );
 };
 
-// Labels and bars
+// World labels and bars
 
 const EnergyLabels = ({
   series,
@@ -90,8 +84,6 @@ const EnergyLabels = ({
     })
     .sort((a, b) => a.position - b.position);
 
-  // Prevent overlapping labels.
-
   const minGap = 40;
 
   labels.forEach((label, i) => {
@@ -115,11 +107,9 @@ const EnergyLabels = ({
           <g key={label.key}>
             {!compact && (
               <path
-                d={`
-                  M ${boundsWidth + 2} ${label.position}
-                  L ${boundsWidth + 15} ${label.position}
-                  L ${xStart - 3} ${y}
-                `}
+                d={`M ${boundsWidth + 2} ${label.position}
+                    L ${boundsWidth + 15} ${label.position}
+                    L ${xStart - 3} ${y}`}
                 className="streamgraph-label-line"
               />
             )}
@@ -134,6 +124,7 @@ const EnergyLabels = ({
             <text x={xStart} y={y - 4} className="streamgraph-bar-text">
               {storyLabels[label.key]}
             </text>
+
             <text
               x={xStart + (compact ? boundsWidth : 190)}
               y={y - 4}
@@ -166,18 +157,22 @@ const EnergyStreamgraph = ({
   maxValue,
   name,
   large = false,
+  sharedYear,
+  onYearChange,
 }) => {
-  const [selectedYear, setSelectedYear] = useState(2024);
+  const [worldYear, setWorldYear] = useState(2024);
+
+  const selectedYear = large ? worldYear : sharedYear;
 
   if (width < 100 || height < 80) return null;
 
-  const compact = large && width < 650;
+  const compact = large && width < 900;
 
   const margin = {
-    top: large ? 28 : 12,
-    right: large && !compact ? 250 : 12,
+    top: large ? 28 : 20,
+    right: large && !compact ? 230 : 12,
     bottom: compact ? 190 : 28,
-    left: large && !compact ? 250 : 12,
+    left: large && !compact ? 230 : 12,
   };
   const boundsWidth = width - margin.left - margin.right;
   const boundsHeight = height - margin.top - margin.bottom;
@@ -210,9 +205,26 @@ const EnergyStreamgraph = ({
   const handlePointerMove = (event) => {
     const [mouseX] = d3.pointer(event.nativeEvent, event.currentTarget);
 
-    const year = Math.round(xScale.invert(mouseX));
+    const year = Math.max(
+      1965,
+      Math.min(2024, Math.round(xScale.invert(mouseX))),
+    );
 
-    setSelectedYear(Math.max(1965, Math.min(2024, year)));
+    if (large) {
+      setWorldYear(year);
+    } else {
+      onYearChange(year);
+    }
+  };
+
+  const handlePointerLeave = (event) => {
+    if (event.pointerType !== "mouse") return;
+
+    if (large) {
+      setWorldYear(2024);
+    } else {
+      onYearChange(2024);
+    }
   };
 
   return (
@@ -254,22 +266,26 @@ const EnergyStreamgraph = ({
         ))}
 
         {large && (
-          <>
-            <EnergyLabels
-              series={series}
-              selectedData={selectedData}
-              yScale={yScale}
-              boundsWidth={boundsWidth}
-              boundsHeight={boundsHeight}
-              compact={compact}
-            />
+          <EnergyLabels
+            series={series}
+            selectedData={selectedData}
+            yScale={yScale}
+            boundsWidth={boundsWidth}
+            boundsHeight={boundsHeight}
+            compact={compact}
+          />
+        )}
 
+        {selectedYear != null && (
+          <>
             <line
               x1={xScale(selectedYear)}
               x2={xScale(selectedYear)}
               y1={0}
               y2={boundsHeight}
-              className="streamgraph-cursor"
+              className={
+                large ? "streamgraph-cursor" : "streamgraph-country-cursor"
+              }
             />
 
             <text
@@ -286,22 +302,18 @@ const EnergyStreamgraph = ({
             >
               {selectedYear}
             </text>
-
-            <rect
-              width={boundsWidth}
-              height={boundsHeight}
-              fill="transparent"
-              className="streamgraph-interaction"
-              onPointerMove={handlePointerMove}
-              onPointerDown={handlePointerMove}
-              onPointerLeave={(event) => {
-                if (event.pointerType === "mouse") {
-                  setSelectedYear(2024);
-                }
-              }}
-            />
           </>
         )}
+
+        <rect
+          width={boundsWidth}
+          height={boundsHeight}
+          fill="transparent"
+          className="streamgraph-interaction"
+          onPointerMove={handlePointerMove}
+          onPointerDown={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+        />
       </g>
     </svg>
   );
@@ -322,43 +334,61 @@ const ResponsiveEnergyStreamgraph = (props) => {
 
 // World and country comparison
 
-export const CountryEnergyStreamgraphs = () => (
-  <figure className="energy-streamgraphs">
-    <div className="streamgraph-world">
-      <h3>World</h3>
+export const CountryEnergyStreamgraphs = () => {
+  const [sharedYear, setSharedYear] = useState(2024);
 
-      <div className="streamgraph-world-chart">
-        <ResponsiveEnergyStreamgraph
-          data={worldData}
-          maxValue={worldMax}
-          name="World"
-          large
-        />
-      </div>
-    </div>
+  return (
+    <figure className="energy-streamgraphs">
+      <div className="streamgraph-world">
+        <h3>World</h3>
 
-    <div className="streamgraph-country-grid">
-      {countries.map(({ country, values }) => (
-        <div className="streamgraph-country" key={country}>
-          <h3>{country}</h3>
-
-          <div className="streamgraph-country-chart">
-            <ResponsiveEnergyStreamgraph
-              data={values}
-              maxValue={countryMax}
-              name={country}
-            />
-          </div>
+        <div className="streamgraph-world-chart">
+          <ResponsiveEnergyStreamgraph
+            data={worldData}
+            maxValue={worldMax}
+            name="World"
+            large
+          />
         </div>
-      ))}
-    </div>
+      </div>
 
-    <EnergyLegend />
+      <div className="streamgraph-country-section">
+        <div className="streamgraph-country-grid">
+          {countries.map(({ country, values }) => {
+            const selectedData = values.find((d) => d.year === sharedYear);
 
-    <figcaption className="source">
-      Annual primary energy consumption (TWh). The thickness of each stream
-      represents energy consumption. Country charts share a common scale; World
-      uses a separate scale.
-    </figcaption>
-  </figure>
-);
+            return (
+              <div className="streamgraph-country" key={country}>
+                <div className="streamgraph-country-heading">
+                  <h3>{country}</h3>
+
+                  <span className="streamgraph-country-value">
+                    {selectedData ? `${formatTWh(selectedData.total)} TWh` : ""}
+                  </span>
+                </div>
+
+                <div className="streamgraph-country-chart">
+                  <ResponsiveEnergyStreamgraph
+                    data={values}
+                    maxValue={d3.max(values, (d) => d.total)}
+                    name={country}
+                    sharedYear={sharedYear}
+                    onYearChange={setSharedYear}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <EnergyLegend />
+
+      <figcaption className="source">
+        Annual primary energy consumption (TWh). Each chart uses its own scale
+        to show changes in energy consumption over time. Hover over a country to
+        compare absolute values.
+      </figcaption>
+    </figure>
+  );
+};
