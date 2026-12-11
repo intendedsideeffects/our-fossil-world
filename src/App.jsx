@@ -6,7 +6,7 @@
 
 import { ResponsiveGlobalEnergyPies } from "./components/GlobalEnergyPies";
 import { CountryEnergyExplorer } from "./components/CountryEnergyExplorer";
-import { CountryEnergyMultiples } from "./components/CountryEnergyMultiples";
+import { CountryEnergyStreamgraphs } from "./components/CountryEnergyStreamgraphs";
 import { ResponsiveEnergyScenario } from "./components/EnergyScenario";
 import { EnergyLegend } from "./components/EnergyLegend";
 
@@ -73,7 +73,7 @@ function App() {
           later.
         </p>
 
-        <CountryEnergyMultiples />
+        <CountryEnergyStreamgraphs />
       </section>
 
       {/* 04: ENERGY DEMAND SCENARIO */}

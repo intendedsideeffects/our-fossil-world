@@ -1,12 +1,9 @@
 /**
- * Application-specific styles for the editorial data story.
- * Defines the article layout, visualisations, shared components
- * and responsive behaviour.
+ * Defines the layout, typography and responsive behaviour
+ * of the editorial data story.
  */
 
-/* ========================================
-   ARTICLE & CHAPTER LAYOUT
-   ======================================== */
+/* Article and chapter layout */
 
 .article {
   width: 100%;
@@ -58,9 +55,7 @@
   margin-top: var(--space-sm);
 }
 
-/* ========================================
-   OPENING
-   ======================================== */
+/* Opening */
 
 .opening {
   width: 100%;
@@ -102,9 +97,7 @@
   margin-top: 16px;
 }
 
-/* ========================================
-   SHARED LEGEND
-   ======================================== */
+/* Shared legend */
 
 .energy-legend {
   display: flex;
@@ -112,11 +105,9 @@
   align-items: center;
   justify-content: flex-start;
   gap: 12px 24px;
-
   width: 100%;
   max-width: var(--text-width);
   margin: var(--space-md) auto 0;
-
   font-size: var(--font-small);
 }
 
@@ -133,9 +124,7 @@
   flex-shrink: 0;
 }
 
-/* ========================================
-   SHARED NAVIGATION
-   ======================================== */
+/* Shared navigation */
 
 .energy-navigation {
   display: flex;
@@ -149,16 +138,13 @@
   flex: 1;
   min-width: 0;
   min-height: 44px;
-
   appearance: none;
   background: transparent;
   border: none;
   border-radius: 0;
   border-bottom: 2px solid transparent;
-
   margin-bottom: -1px;
   padding: 12px 6px;
-
   color: var(--muted);
   font-family: var(--font-body);
   font-size: var(--font-small);
@@ -179,18 +165,13 @@
   outline-offset: -3px;
 }
 
-/* ========================================
-   SHARED FIGURE FOOTER
-   ======================================== */
-
-/* Align captions and legends within the editorial text width. */
+/* Shared figure footer */
 
 .figure-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-
   max-width: var(--text-width);
   margin: var(--space-md) auto 0;
 }
@@ -207,12 +188,19 @@
   padding: 0;
 }
 
-/* ========================================
-   PROPORTIONAL PIE CHARTS
-   ======================================== */
+/* Shared SVG typography */
 
-/* Container queries allow the chart layout to respond
-   to its own width rather than the viewport width. */
+.pie-growth,
+.pie-growth-description,
+.opening-pie-amount,
+.opening-pie-detail,
+.map-annotation-country,
+.map-annotation-text,
+.energy-axis {
+  font-family: var(--font-body);
+}
+
+/* Proportional pie charts */
 
 .pie-figure {
   width: 100%;
@@ -222,12 +210,9 @@
   container-type: inline-size;
 }
 
-/* Explicit heights provide measurable chart containers. */
-
 .pie-chart {
   width: 100%;
   min-width: 0;
-  height: clamp(340px, 30vw, 390px);
 }
 
 .pie-year {
@@ -236,13 +221,7 @@
   fill: var(--ink);
 }
 
-.pie-description {
-  font-size: 13px;
-  fill: var(--muted);
-}
-
 .pie-growth {
-  font-family: var(--font-body);
   font-size: 40px;
   font-weight: 500;
   letter-spacing: -1.5px;
@@ -250,14 +229,12 @@
 }
 
 .pie-growth-description {
-  font-family: var(--font-body);
   font-size: 13px;
   font-weight: 400;
   fill: var(--ink);
 }
 
 .opening-pie-amount {
-  font-family: var(--font-body);
   font-size: 32px;
   font-weight: 600;
   letter-spacing: -1px;
@@ -265,13 +242,12 @@
 }
 
 .opening-pie-detail {
-  font-family: var(--font-body);
   font-size: 13px;
   font-weight: 400;
   fill: var(--muted);
 }
 
-/* Opening chart requires additional space for the annotation. */
+/* Opening pie chart */
 
 .opening-figure {
   margin-top: 10px;
@@ -285,28 +261,16 @@
   margin-top: 20px;
 }
 
-/* Direct comparison of historical and hypothetical consumption. */
-
-.scenario-figure {
-  max-width: var(--pie-width);
-}
+/* Scenario comparison */
 
 .scenario-figure .pie-chart {
-  height: 420px;
-}
-
-.scenario-figure .figure-footer {
-  margin-top: 12px;
+  height: 455px;
 }
 
 .pie-comparison-line {
   fill: none;
   stroke: #a5a59c;
   stroke-width: 0.8px;
-}
-
-.scenario-figure .pie-chart {
-  height: 455px;
 }
 
 .scenario-caption {
@@ -323,9 +287,7 @@
   margin-top: 32px;
 }
 
-/* ========================================
-   HISTORICAL MAP
-   ======================================== */
+/* Historical map */
 
 .snapshot-explorer {
   width: 100%;
@@ -347,89 +309,18 @@
 }
 
 .map-annotation-country {
-  font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
   fill: var(--ink);
 }
 
 .map-annotation-text {
-  font-family: var(--font-body);
   font-size: 12px;
   font-weight: 400;
   fill: var(--ink);
 }
 
-/* ========================================
-   ENERGY COMPARISON
-   ======================================== */
-
-.energy-comparison {
-  width: 100%;
-  min-width: 0;
-  margin-top: var(--space-md);
-}
-
-.energy-comparison-figure {
-  width: 100%;
-}
-
-/* minmax(0, ...) and min-width: 0 allow grid items
-   to shrink without overflowing their containers. */
-
-.energy-comparison-layout {
-  display: grid;
-  grid-template-columns:
-    minmax(0, 1.2fr)
-    minmax(0, 1fr);
-  gap: 36px;
-  align-items: stretch;
-}
-
-/* Global area chart */
-
-.energy-world {
-  min-width: 0;
-}
-
-.energy-world h3 {
-  margin: 0 0 12px 48px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.energy-world-chart {
-  width: 100%;
-  min-width: 0;
-  height: 468px;
-}
-
-/* National small multiples */
-
-.energy-country-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 20px;
-  min-width: 0;
-}
-
-.energy-country {
-  min-width: 0;
-}
-
-.energy-country h3 {
-  margin: 0 0 4px 44px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.energy-country-chart {
-  width: 100%;
-  min-width: 0;
-  height: 134px;
-}
-
-/* Shared SVG axis and gridline styles */
+/* Shared axes and gridlines */
 
 .energy-gridline {
   stroke: var(--grid);
@@ -437,14 +328,11 @@
 }
 
 .energy-axis {
-  font-family: var(--font-body);
   font-size: var(--font-axis);
   fill: var(--muted);
 }
 
-/* ========================================
-   CONCLUSION
-   ======================================== */
+/* Conclusion */
 
 .conclusion {
   max-width: var(--text-width);
@@ -464,9 +352,7 @@
   color: var(--renewable);
 }
 
-/* ========================================
-   FOOTER
-   ======================================== */
+/* Footer */
 
 footer {
   max-width: var(--text-width);
@@ -482,41 +368,15 @@ footer a {
   text-underline-offset: 3px;
 }
 
-/* ========================================
-   RESPONSIVE: TABLET
-   ======================================== */
-
-/* Stack the global chart above the national small multiples. */
+/* Tablet */
 
 @media (max-width: 1100px) {
   .article {
     padding: 32px 5% 48px;
   }
-
-  .energy-comparison-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-lg);
-  }
-
-  .energy-world-chart {
-    height: 380px;
-  }
-
-  .energy-country-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px 20px;
-  }
-
-  .energy-country-chart {
-    height: 150px;
-  }
 }
 
-/* ========================================
-   RESPONSIVE: MOBILE
-   ======================================== */
-
-/* Adjust shared typography, spacing and chart layouts. */
+/* Mobile */
 
 @media (max-width: 700px) {
   :root {
@@ -550,23 +410,6 @@ footer a {
     font-size: 11px;
   }
 
-  .energy-country-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 12px;
-  }
-
-  .energy-world-chart {
-    height: 300px;
-  }
-
-  .energy-country-chart {
-    height: 140px;
-  }
-
-  .energy-country h3 {
-    font-size: 13px;
-  }
-
   .energy-legend {
     gap: 10px 16px;
   }
@@ -580,7 +423,25 @@ footer a {
     align-items: flex-start;
     gap: var(--space-sm);
   }
+
+  .scenario-figure .pie-chart {
+    height: calc(190px + min(38cqw, 200px));
+  }
+
+  .scenario-figure .pie-year {
+    font-size: 12px;
+  }
+
+  .scenario-figure .opening-pie-amount {
+    font-size: 24px;
+  }
+
+  .scenario-figure .opening-pie-detail {
+    font-size: 11px;
+  }
 }
+
+/* Vertical opening pie layout */
 
 @media (max-width: 600px) {
   .pie-growth {
@@ -596,38 +457,134 @@ footer a {
   }
 }
 
-/* Use a single column on very narrow screens. */
+/* Energy streamgraphs */
 
-@media (max-width: 380px) {
-  .energy-country-grid {
-    grid-template-columns: minmax(0, 1fr);
+.energy-streamgraphs {
+  width: 100%;
+  min-width: 0;
+  margin: var(--space-xl) auto 0;
+}
+
+.streamgraph-world {
+  max-width: 1280px;
+  min-width: 0;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.streamgraph-world h3 {
+  margin: 0 0 12px 250px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.streamgraph-world-chart {
+  width: 100%;
+  min-width: 0;
+  height: 420px;
+}
+
+/* Cursor */
+
+.streamgraph-cursor {
+  stroke: var(--ink);
+  stroke-width: 0.8px;
+}
+
+.streamgraph-cursor-label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.streamgraph-interaction {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+/* Integrated bar chart */
+
+.streamgraph-label-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.7px;
+  stroke-dasharray: 2 2;
+  opacity: 0.65;
+}
+
+.streamgraph-bar-text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+}
+.streamgraph-bar-value {
+  font-weight: 500;
+}
+/* Country small multiples */
+
+.streamgraph-country-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 32px;
+  margin-top: var(--space-xxl);
+}
+
+.streamgraph-country {
+  min-width: 0;
+}
+
+.streamgraph-country h3 {
+  margin: 0 0 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.streamgraph-country-chart {
+  width: 100%;
+  min-width: 0;
+  height: 220px;
+}
+
+.energy-streamgraphs .energy-legend {
+  justify-content: center;
+}
+
+/* Responsive streamgraphs */
+
+@container (width < 900px) {
+  .streamgraph-world h3 {
+    margin-left: 12px;
   }
 
-  .energy-country-chart {
-    height: 180px;
+  .streamgraph-world-chart {
+    height: 490px;
+  }
+
+  .streamgraph-bar-text {
+    font-size: 13px;
   }
 }
 
-/* ========================================
-   RESPONSIVE: PIE CHART CONTAINER
-   ======================================== */
-
-/* Compact scenario comparison on mobile screens. */
-
 @media (max-width: 700px) {
-  .scenario-figure .pie-chart {
-    height: calc(190px + min(38cqw, 200px));
+  .streamgraph-country-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
   }
 
-  .scenario-figure .pie-year {
-    font-size: 12px;
+  .streamgraph-country-chart {
+    height: 160px;
+  }
+}
+
+@media (max-width: 380px) {
+  .streamgraph-country-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .scenario-figure .opening-pie-amount {
-    font-size: 24px;
-  }
-
-  .scenario-figure .opening-pie-detail {
-    font-size: 11px;
+  .streamgraph-country-chart {
+    height: 180px;
   }
 }
